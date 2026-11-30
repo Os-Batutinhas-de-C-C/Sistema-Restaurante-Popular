@@ -5,6 +5,15 @@ html {
 :root {
   --background: #ffffff;
   --foreground: #171717;
+    --rp-page-bg: #f7f9fb;
+    --rp-surface: #ffffff;
+    --rp-border: #e2e8f0;
+    --rp-text: #0f172a;
+    --rp-muted: #475569;
+    --rp-primary: #1976d2;
+    --rp-primary-hover: #1565c0;
+    --rp-card-radius: 12px;
+    --rp-card-shadow: 0 1px 3px rgb(15 23 42 / 6%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -18,7 +27,7 @@ html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  background: #f7f9fb;
+  background: var(--rp-page-bg);
 }
 
 body {
@@ -38,31 +47,4 @@ body {
 a {
   color: inherit;
   text-decoration: none;
-}
-
-html[data-high-contrast="true"] {
-  color-scheme: dark;
-  --background: #000000;
-  --foreground: #ffffff;
-}
-
-html[data-high-contrast="true"] body,
-html[data-high-contrast="true"] body :where(*):not([data-accessibility-tools]):not([data-accessibility-tools] *) {
-  color: #ffffff !important;
-  background-color: #000000 !important;
-  border-color: #ffffff !important;
-}
-
-html[data-high-contrast="true"] a {
-  color: #ffff00 !important;
-  text-decoration: underline;
-}
-
-html[data-high-contrast="true"] button:focus-visible,
-html[data-high-contrast="true"] a:focus-visible,
-html[data-high-contrast="true"] input:focus-visible,
-html[data-high-contrast="true"] select:focus-visible,
-html[data-high-contrast="true"] textarea:focus-visible {
-  outline: 3px solid #ffff00 !important;
-  outline-offset: 2px;
 }
