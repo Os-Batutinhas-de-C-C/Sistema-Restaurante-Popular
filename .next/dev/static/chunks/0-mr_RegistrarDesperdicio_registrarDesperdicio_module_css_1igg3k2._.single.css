@@ -1,0 +1,93 @@
+/* [project]/frontend/src/components/painelNutricionista/RegistrarDesperdicio/registrarDesperdicio.module.css [app-client] (css) */
+.registrarDesperdicio-module__Au7-hG__paper {
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__title {
+  padding: 24px 24px 4px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__heading {
+  color: #000000de;
+  letter-spacing: .15px !important;
+  font-size: 1.25rem !important;
+  font-weight: 500 !important;
+  line-height: 2rem !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__description {
+  color: #000000de;
+  letter-spacing: .17px !important;
+  line-height: 20.02px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__content {
+  padding: 20px 24px 24px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__dayData {
+  background-color: #f7f9fb;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.registrarDesperdicio-module__Au7-hG__dayTitle {
+  color: #000000de;
+  letter-spacing: .1px !important;
+  line-height: 21.98px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__dayValue {
+  color: #000000de;
+  margin-top: 2px;
+  letter-spacing: .15px !important;
+  line-height: 24px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__field .MuiInputBase-root {
+  border-radius: 4px;
+}
+
+.registrarDesperdicio-module__Au7-hG__field .MuiFormHelperText-root {
+  color: #0009;
+  letter-spacing: .4px;
+  margin: 3px 14px 0;
+  font-size: .75rem;
+  line-height: 1.245rem;
+}
+
+.registrarDesperdicio-module__Au7-hG__actions {
+  border-top: 1px solid #e2e8f0;
+  gap: 8px;
+  padding: 16px 24px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__cancel {
+  color: #1976d2 !important;
+  letter-spacing: .4px !important;
+  min-width: 0 !important;
+  padding: 6px 8px !important;
+  font-size: .875rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5rem !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__submit {
+  letter-spacing: .4px !important;
+  background-color: #4a0d67 !important;
+  border-radius: 4px !important;
+  padding: 6px 16px !important;
+  font-size: .875rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5rem !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__submit:hover {
+  background-color: #4a0d67 !important;
+}
+
+/*# sourceMappingURL=0-mr_RegistrarDesperdicio_registrarDesperdicio_module_css_1igg3k2._.single.css.map*/

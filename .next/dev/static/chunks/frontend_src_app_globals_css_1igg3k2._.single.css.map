@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/frontend/src/app/globals.css"],"sourcesContent":["html {\r\n  font-size: 18px;\r\n}\r\n\r\n:root {\r\n  --background: #ffffff;\r\n  --foreground: #171717;\r\n    --rp-page-bg: #f7f9fb;\r\n    --rp-surface: #ffffff;\r\n    --rp-border: #e2e8f0;\r\n    --rp-text: #0f172a;\r\n    --rp-muted: #475569;\r\n    --rp-primary: #1976d2;\r\n    --rp-primary-hover: #1565c0;\r\n    --rp-card-radius: 12px;\r\n    --rp-card-shadow: 0 1px 3px rgb(15 23 42 / 6%);\r\n}\r\n\r\n@media (prefers-color-scheme: dark) {\r\n  :root {\r\n    --background: #0a0a0a;\r\n    --foreground: #ededed;\r\n  }\r\n}\r\n\r\nhtml,\r\nbody {\r\n  max-width: 100vw;\r\n  overflow-x: hidden;\r\n  background: var(--rp-page-bg);\r\n}\r\n\r\nbody {\r\n  color: rgba(0, 0, 0, 0.87);\r\n  font-family: Roboto, Arial, Helvetica, sans-serif;\r\n  font-size: 1rem;\r\n  -webkit-font-smoothing: antialiased;\r\n  -moz-osx-font-smoothing: grayscale;\r\n}\r\n\r\n* {\r\n  box-sizing: border-box;\r\n  padding: 0;\r\n  margin: 0;\r\n}\r\n\r\na {\r\n  color: inherit;\r\n  text-decoration: none;\r\n}\r\n"],"names":[],"mappings":"AAAA;;;;AAIA;;;;;;;;;;;;;;AAcA;EACE;;;;;;AAMF;;;;;;AAOA;;;;;;;;AAQA;;;;;;AAMA"}}]
+}

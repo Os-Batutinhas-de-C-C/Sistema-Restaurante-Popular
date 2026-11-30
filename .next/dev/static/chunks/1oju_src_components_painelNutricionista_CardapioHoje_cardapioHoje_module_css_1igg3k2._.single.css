@@ -1,0 +1,101 @@
+/* [project]/frontend/src/components/painelNutricionista/CardapioHoje/cardapioHoje.module.css [app-client] (css) */
+.cardapioHoje-module__Kk4jBa__card {
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--rp-card-shadow) !important;
+  border-radius: 12px !important;
+}
+
+.cardapioHoje-module__Kk4jBa__content {
+  padding: 32px !important;
+}
+
+.cardapioHoje-module__Kk4jBa__header {
+  border-bottom: 2px solid #f1f5f9;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  display: flex;
+}
+
+.cardapioHoje-module__Kk4jBa__title {
+  color: #0f172a;
+  font-weight: 700 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__editButton {
+  text-transform: none !important;
+  background-color: #1976d2 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__editButton:hover {
+  background-color: #1565c0 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__editButton svg, .cardapioHoje-module__Kk4jBa__editIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.cardapioHoje-module__Kk4jBa__items {
+  padding-top: 20px;
+}
+
+.cardapioHoje-module__Kk4jBa__itemGrid {
+  flex-wrap: wrap;
+  gap: 12px;
+  display: flex;
+}
+
+.cardapioHoje-module__Kk4jBa__item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0cc;
+  border-radius: 8px;
+  width: calc(50% - 6px);
+  padding: 16px;
+}
+
+.cardapioHoje-module__Kk4jBa__category {
+  letter-spacing: .55px !important;
+  font-size: .6875rem !important;
+  font-weight: 700 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__meal {
+  color: #0f172a;
+  font-weight: 700 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__calories {
+  background-color: #f8fafc;
+  border: 1px solid #e6ecf2;
+  border-radius: 8px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 4px;
+  padding: 14px;
+  display: flex;
+}
+
+.cardapioHoje-module__Kk4jBa__caloriesLabel, .cardapioHoje-module__Kk4jBa__caloriesValue {
+  font-weight: 700 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__caloriesLabel {
+  color: #1976d2;
+}
+
+.cardapioHoje-module__Kk4jBa__caloriesValue {
+  color: #0f172a;
+}
+
+@media (max-width: 599px) {
+  .cardapioHoje-module__Kk4jBa__content {
+    padding: 16px !important;
+  }
+
+  .cardapioHoje-module__Kk4jBa__item {
+    width: 100%;
+  }
+}
+
+/*# sourceMappingURL=1oju_src_components_painelNutricionista_CardapioHoje_cardapioHoje_module_css_1igg3k2._.single.css.map*/

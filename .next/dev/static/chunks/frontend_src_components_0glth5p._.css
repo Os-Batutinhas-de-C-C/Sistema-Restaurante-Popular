@@ -1,0 +1,181 @@
+/* [project]/frontend/src/components/meuPerfil/style.module.css [app-client] (css) */
+.style-module___2q53q__main {
+  justify-content: center;
+  padding: 96px 24px 32px;
+  display: flex;
+}
+
+.style-module___2q53q__container {
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 818px;
+  display: flex;
+}
+
+.style-module___2q53q__header {
+  flex-direction: column;
+  gap: 2px;
+  display: flex;
+}
+
+.style-module___2q53q__header .style-module___2q53q__title {
+  color: #191c1e;
+  letter-spacing: -.23px;
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 38px;
+}
+
+.style-module___2q53q__header .style-module___2q53q__subtitle {
+  color: #3d445a;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.style-module___2q53q__grid {
+  grid-template-columns: 1fr;
+  gap: 24px;
+  display: grid;
+}
+
+@media (min-width: 900px) {
+  .style-module___2q53q__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.style-module___2q53q__grid .style-module___2q53q__card {
+  height: 100%;
+  box-shadow: var(--rp-card-shadow);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.style-module___2q53q__form {
+  flex-direction: column;
+  gap: 24px;
+  display: flex;
+}
+
+.style-module___2q53q__form .style-module___2q53q__sectionTitle {
+  color: #191c1e;
+  letter-spacing: -.1px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.style-module___2q53q__fields {
+  flex-direction: column;
+  gap: 24px;
+  display: flex;
+}
+
+.style-module___2q53q__field .MuiOutlinedInput-root {
+  border-radius: 4px;
+  height: 44px;
+}
+
+.style-module___2q53q__field .MuiOutlinedInput-input {
+  padding: 10px;
+  font-size: 14px;
+}
+
+.style-module___2q53q__field .MuiInputLabel-root {
+  font-size: 12px;
+}
+
+.style-module___2q53q__fieldDisabled .MuiInputLabel-root.Mui-disabled {
+  color: #00000061;
+}
+
+.style-module___2q53q__fieldDisabled .MuiOutlinedInput-input.Mui-disabled {
+  -webkit-text-fill-color: #00000061;
+}
+
+.style-module___2q53q__actions {
+  padding-top: 8px;
+}
+
+.style-module___2q53q__actions .style-module___2q53q__button {
+  min-height: 44px;
+  padding: 8px 22px;
+  font-size: 13px;
+}
+
+/* [project]/frontend/src/components/NavbarPainel/navbarPainel.module.css [app-client] (css) */
+.navbarPainel-module___BNlyG__appBar {
+  z-index: 1100;
+  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #1565c0 !important;
+  position: fixed !important;
+  box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f !important;
+}
+
+.navbarPainel-module___BNlyG__toolbar {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px !important;
+  padding-inline: 8px !important;
+}
+
+.navbarPainel-module___BNlyG__menuButton {
+  color: #fff !important;
+  padding: 12px !important;
+}
+
+.navbarPainel-module___BNlyG__menuIcon {
+  width: 35px;
+  height: 35px;
+}
+
+.navbarPainel-module___BNlyG__restaurantIcon {
+  color: #fff;
+  width: 21px;
+  height: 24px;
+  margin-left: 4px;
+  margin-right: 8px;
+}
+
+.navbarPainel-module___BNlyG__title {
+  color: #fff;
+  letter-spacing: .15px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 2rem;
+}
+
+.navbarPainel-module___BNlyG__spacer {
+  flex-grow: 1;
+}
+
+.navbarPainel-module___BNlyG__avatar {
+  background-color: #673ab7 !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.navbarPainel-module___BNlyG__profileButton {
+  border-radius: 50% !important;
+}
+
+.navbarPainel-module___BNlyG__personIcon {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 600px) {
+  .navbarPainel-module___BNlyG__toolbar {
+    padding-inline: 16px !important;
+  }
+}
+
+/*# sourceMappingURL=frontend_src_components_0glth5p._.css.map*/

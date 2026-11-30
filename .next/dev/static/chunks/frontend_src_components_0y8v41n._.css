@@ -1,0 +1,238 @@
+/* [project]/frontend/src/components/NavbarPainel/navbarPainel.module.css [app-client] (css) */
+.navbarPainel-module___BNlyG__appBar {
+  z-index: 1100;
+  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #1565c0 !important;
+  position: fixed !important;
+  box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f !important;
+}
+
+.navbarPainel-module___BNlyG__toolbar {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px !important;
+  padding-inline: 8px !important;
+}
+
+.navbarPainel-module___BNlyG__menuButton {
+  color: #fff !important;
+  padding: 12px !important;
+}
+
+.navbarPainel-module___BNlyG__menuIcon {
+  width: 35px;
+  height: 35px;
+}
+
+.navbarPainel-module___BNlyG__restaurantIcon {
+  color: #fff;
+  width: 21px;
+  height: 24px;
+  margin-left: 4px;
+  margin-right: 8px;
+}
+
+.navbarPainel-module___BNlyG__title {
+  color: #fff;
+  letter-spacing: .15px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 2rem;
+}
+
+.navbarPainel-module___BNlyG__spacer {
+  flex-grow: 1;
+}
+
+.navbarPainel-module___BNlyG__avatar {
+  background-color: #673ab7 !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.navbarPainel-module___BNlyG__profileButton {
+  border-radius: 50% !important;
+}
+
+.navbarPainel-module___BNlyG__menuButton.navbarPainel-module___BNlyG__focusVisible, .navbarPainel-module___BNlyG__profileButton.navbarPainel-module___BNlyG__focusVisible, .navbarPainel-module___BNlyG__menuButton:focus-visible, .navbarPainel-module___BNlyG__profileButton:focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid #fff;
+}
+
+.navbarPainel-module___BNlyG__personIcon {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 600px) {
+  .navbarPainel-module___BNlyG__toolbar {
+    padding-inline: 16px !important;
+  }
+}
+
+/* [project]/frontend/src/components/painelNutricionista/ResumoMetricas/resumoMetricas.module.css [app-client] (css) */
+.resumoMetricas-module__fT5c6W__card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px #0000000d !important;
+}
+
+.resumoMetricas-module__fT5c6W__metrics {
+  flex-direction: row;
+  display: flex;
+}
+
+.resumoMetricas-module__fT5c6W__metric {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+}
+
+.resumoMetricas-module__fT5c6W__secondaryMetric {
+  border-left: 3px solid #f1f5f9;
+}
+
+.resumoMetricas-module__fT5c6W__label {
+  color: #0f172a;
+  letter-spacing: .6px !important;
+  font-size: .75rem !important;
+  font-weight: 900 !important;
+  line-height: 1rem !important;
+}
+
+.resumoMetricas-module__fT5c6W__value {
+  color: #334155;
+  font-size: 1.875rem !important;
+  font-weight: 700 !important;
+}
+
+.resumoMetricas-module__fT5c6W__suffix {
+  color: #94a3b8;
+  font-weight: 700 !important;
+}
+
+.resumoMetricas-module__fT5c6W__capacity {
+  color: #94a3b8;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.resumoMetricas-module__fT5c6W__details {
+  margin-top: 20px;
+}
+
+.resumoMetricas-module__fT5c6W__blueText {
+  color: #1d4ed8;
+  font-weight: 700 !important;
+}
+
+.resumoMetricas-module__fT5c6W__grayText {
+  color: #334155;
+  font-weight: 600 !important;
+}
+
+.resumoMetricas-module__fT5c6W__progress {
+  background-color: #e2e8f0 !important;
+  border-radius: 0 !important;
+  height: 4px !important;
+}
+
+.resumoMetricas-module__fT5c6W__progress .MuiLinearProgress-bar {
+  background-color: #0288d1;
+}
+
+@media (max-width: 599px) {
+  .resumoMetricas-module__fT5c6W__metrics {
+    flex-direction: column;
+  }
+
+  .resumoMetricas-module__fT5c6W__secondaryMetric {
+    border-top: 3px solid #f1f5f9;
+    border-left: 0;
+  }
+}
+
+/* [project]/frontend/src/components/PainelGestor/painelGestor.module.css [app-client] (css) */
+.painelGestor-module__dU5IEG__page {
+  background-color: #f7f9fb;
+  min-height: 100vh;
+}
+
+.painelGestor-module__dU5IEG__main {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 96px 32px 40px;
+}
+
+.painelGestor-module__dU5IEG__heading {
+  margin-bottom: 28px;
+}
+
+.painelGestor-module__dU5IEG__headingRow {
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  display: flex;
+}
+
+.painelGestor-module__dU5IEG__title {
+  color: #191c1e;
+  font-size: 1.875rem !important;
+  font-weight: 700 !important;
+  line-height: 2.375rem !important;
+}
+
+.painelGestor-module__dU5IEG__date {
+  color: #526071;
+}
+
+.painelGestor-module__dU5IEG__refreshButton {
+  box-shadow: 0 1px 2px #0000000d;
+  color: #334155 !important;
+  text-transform: none !important;
+  border-color: #cbd5e1 !important;
+  border-radius: 6px !important;
+  min-width: 0 !important;
+  margin-top: 4px !important;
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 16px !important;
+}
+
+.painelGestor-module__dU5IEG__refreshButton .MuiButton-startIcon {
+  margin-right: 4px;
+}
+
+.painelGestor-module__dU5IEG__refreshButton .MuiSvgIcon-root {
+  font-size: 12px;
+}
+
+.painelGestor-module__dU5IEG__sections {
+  flex-direction: column;
+  gap: 28px;
+  display: flex;
+}
+
+@media (max-width: 599px) {
+  .painelGestor-module__dU5IEG__main {
+    padding: 88px 16px 32px;
+  }
+
+  .painelGestor-module__dU5IEG__headingRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .painelGestor-module__dU5IEG__title {
+    font-size: 1.625rem !important;
+    line-height: 2rem !important;
+  }
+}
+
+/*# sourceMappingURL=frontend_src_components_0y8v41n._.css.map*/

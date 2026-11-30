@@ -1,0 +1,122 @@
+/* [project]/frontend/src/components/AccessibilityTools/accessibilityTools.module.css [app-client] (css) */
+﻿.accessibilityTools-module__KTYy_q__toolbarContainer {
+  z-index: 1200;
+  justify-content: flex-start;
+  width: max-content;
+  max-width: calc(100vw - 68px);
+  display: flex;
+  position: fixed;
+  bottom: 16px;
+  left: 58px;
+}
+
+.accessibilityTools-module__KTYy_q__toolbarContainer.accessibilityTools-module__KTYy_q__collapsed {
+  width: fit-content;
+}
+
+.accessibilityTools-module__KTYy_q__toolbar {
+  border: 1px solid #64748b;
+  width: fit-content;
+  max-width: 100%;
+  padding: .5rem;
+  border-radius: .5rem !important;
+}
+
+.accessibilityTools-module__KTYy_q__toolbarLayout {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: .35rem;
+}
+
+.accessibilityTools-module__KTYy_q__controls {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: .5rem;
+  max-width: 100%;
+}
+
+.accessibilityTools-module__KTYy_q__controls[hidden] {
+  display: none;
+}
+
+.accessibilityTools-module__KTYy_q__controls .MuiButton-root[aria-pressed="true"] {
+  color: #0b3d91;
+  opacity: 1;
+  background-color: #dbeafe;
+  border-width: 2px;
+  font-weight: 700;
+}
+
+.accessibilityTools-module__KTYy_q__toggleButton {
+  flex: none;
+  border: 1px solid #64748b !important;
+}
+
+.accessibilityTools-module__KTYy_q__toggleButton:focus-visible {
+  outline-offset: 2px;
+  outline: 3px solid #1d4ed8;
+}
+
+html[data-high-contrast="true"] .accessibilityTools-module__KTYy_q__toolbar {
+  color: #fff !important;
+  background-color: #000 !important;
+  border-color: #fff !important;
+}
+
+html[data-high-contrast="true"] .accessibilityTools-module__KTYy_q__toolbar .MuiButton-root {
+  color: #fff !important;
+  background-color: #000 !important;
+  border-color: #fff !important;
+}
+
+html[data-high-contrast="true"] .accessibilityTools-module__KTYy_q__toolbar .MuiButton-root[aria-pressed="true"] {
+  color: #000 !important;
+  background-color: #ff0 !important;
+  border-color: #ff0 !important;
+}
+
+html[data-high-contrast="true"] .accessibilityTools-module__KTYy_q__toggleButton {
+  color: #fff !important;
+  background-color: #000 !important;
+  border-color: #fff !important;
+}
+
+.accessibilityTools-module__KTYy_q__status {
+  text-align: left;
+  max-width: 100%;
+  margin-top: .4rem;
+  font-size: .75rem !important;
+}
+
+@media (max-width: 480px) {
+  .accessibilityTools-module__KTYy_q__toolbarContainer {
+    max-width: calc(100vw - 64px);
+    bottom: 16px;
+    left: 56px;
+  }
+
+  .accessibilityTools-module__KTYy_q__toolbar {
+    width: 100%;
+  }
+
+  .accessibilityTools-module__KTYy_q__controls {
+    gap: .35rem;
+  }
+
+  .accessibilityTools-module__KTYy_q__controls .MuiButton-root {
+    min-width: 36px;
+    padding-inline: .5rem;
+    font-size: .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accessibilityTools-module__KTYy_q__toolbar, .accessibilityTools-module__KTYy_q__toolbar * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/*# sourceMappingURL=frontend_src_components_AccessibilityTools_accessibilityTools_module_css_1igg3k2._.single.css.map*/

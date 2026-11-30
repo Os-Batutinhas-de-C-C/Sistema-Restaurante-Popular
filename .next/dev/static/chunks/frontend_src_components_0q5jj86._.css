@@ -1,0 +1,100 @@
+/* [project]/frontend/src/components/NavbarPainel/navbarPainel.module.css [app-client] (css) */
+.navbarPainel-module___BNlyG__appBar {
+  z-index: 1100;
+  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #1565c0 !important;
+  position: fixed !important;
+  box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f !important;
+}
+
+.navbarPainel-module___BNlyG__toolbar {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px !important;
+  padding-inline: 8px !important;
+}
+
+.navbarPainel-module___BNlyG__menuButton {
+  color: #fff !important;
+  padding: 12px !important;
+}
+
+.navbarPainel-module___BNlyG__menuIcon {
+  width: 35px;
+  height: 35px;
+}
+
+.navbarPainel-module___BNlyG__restaurantIcon {
+  color: #fff;
+  width: 21px;
+  height: 24px;
+  margin-left: 4px;
+  margin-right: 8px;
+}
+
+.navbarPainel-module___BNlyG__title {
+  color: #fff;
+  letter-spacing: .15px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 2rem;
+}
+
+.navbarPainel-module___BNlyG__spacer {
+  flex-grow: 1;
+}
+
+.navbarPainel-module___BNlyG__avatar {
+  background-color: #673ab7 !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.navbarPainel-module___BNlyG__profileButton {
+  border-radius: 50% !important;
+}
+
+.navbarPainel-module___BNlyG__menuButton.navbarPainel-module___BNlyG__focusVisible, .navbarPainel-module___BNlyG__profileButton.navbarPainel-module___BNlyG__focusVisible, .navbarPainel-module___BNlyG__menuButton:focus-visible, .navbarPainel-module___BNlyG__profileButton:focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid #fff;
+}
+
+.navbarPainel-module___BNlyG__personIcon {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 600px) {
+  .navbarPainel-module___BNlyG__toolbar {
+    padding-inline: 16px !important;
+  }
+}
+
+/* [project]/frontend/src/components/oficinas/paginaOficinasGestor.module.css [app-client] (css) */
+.paginaOficinasGestor-module__gCvDla__page {
+  background-color: #f7f9fb;
+  min-height: 100vh;
+}
+
+.paginaOficinasGestor-module__gCvDla__main {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 96px 32px 40px;
+}
+
+.paginaOficinasGestor-module__gCvDla__title {
+  color: #191c1e;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 599px) {
+  .paginaOficinasGestor-module__gCvDla__main {
+    padding: 88px 16px 32px;
+  }
+}
+
+/*# sourceMappingURL=frontend_src_components_0q5jj86._.css.map*/

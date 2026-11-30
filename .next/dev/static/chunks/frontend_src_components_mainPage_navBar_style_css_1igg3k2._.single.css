@@ -1,0 +1,249 @@
+/* [project]/frontend/src/components/mainPage/navBar/style.css [app-client] (css) */
+#navBar {
+  color: #0f172a;
+  z-index: 3;
+  background-color: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  min-height: 5.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section, div[id] {
+  scroll-margin-top: 120px;
+}
+
+.container {
+  justify-content: center;
+  display: flex;
+}
+
+.toolbar {
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 7rem;
+}
+
+#brand {
+  flex-shrink: 0;
+  align-items: center;
+  gap: .75rem;
+  display: flex;
+}
+
+#symbol {
+  background-color: #1d4ed8;
+  border: 1px solid #fed7aacc;
+  border-radius: 12px;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  display: flex;
+}
+
+#symbol svg {
+  color: #fff;
+}
+
+.brandText {
+  flex-direction: column;
+  line-height: 1.2;
+  display: flex;
+}
+
+.brandText strong {
+  letter-spacing: -.02em;
+  color: #0f172a;
+  white-space: nowrap;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.brandText span {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #64748b;
+  max-width: 14rem;
+  font-size: .7rem;
+  font-weight: 600;
+}
+
+#navigation {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: .8rem;
+  align-items: center;
+  gap: 1rem;
+  padding: .65rem 1rem;
+  display: flex;
+}
+
+#navigation a {
+  color: #334155;
+  border: 1px solid #0000;
+  border-radius: .55rem;
+  align-items: center;
+  min-height: 40px;
+  padding: .4rem .6rem;
+  font-size: .85rem;
+  text-decoration: none;
+  transition: color .15s, background-color .15s, border-color .15s, box-shadow .15s;
+  display: inline-flex;
+}
+
+#navigation a:hover {
+  color: #1d4ed8;
+  background-color: #fff;
+}
+
+#navigation a[aria-current="location"] {
+  color: #1d4ed8;
+  background: #fff;
+  border-color: #bfdbfe;
+  font-weight: 700;
+  box-shadow: 0 1px 3px #0f172a1a;
+}
+
+#statusBadge {
+  align-items: center;
+  gap: 1rem;
+  display: flex;
+}
+
+#status {
+  color: #065f46;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem .7rem;
+  font-size: .8rem;
+  font-weight: 600;
+  display: flex;
+}
+
+#status .dot {
+  background-color: #059669;
+  border-radius: 50%;
+  width: .45rem;
+  height: .45rem;
+}
+
+#status.fechado {
+  color: #991b1b;
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+#status.fechado .dot {
+  background-color: #dc2626;
+}
+
+#entrar {
+  color: #fff;
+  text-transform: none;
+  background-color: #ef6c00;
+  border-radius: 12px;
+  padding: .5rem 1.2rem;
+  font-weight: 600;
+  box-shadow: 0 4px 10px #ff7d1255;
+}
+
+#entrar:hover {
+  background-color: #d45f00;
+}
+
+@media (max-width: 900px) {
+  section, div[id] {
+    scroll-margin-top: 240px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+    gap: .75rem;
+    height: auto;
+    padding: .75rem 0;
+    display: flex;
+  }
+
+  #brand {
+    order: 1;
+    width: 100%;
+  }
+
+  #statusBadge {
+    order: 2;
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .brandText span {
+    max-width: none;
+  }
+
+  #navigation {
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+    order: 3;
+    justify-content: flex-start;
+    gap: .25rem;
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+  }
+
+  #navigation a {
+    scroll-snap-align: start;
+    flex: none;
+    align-items: center;
+    min-height: 44px;
+    padding: .35rem .55rem;
+    display: inline-flex;
+  }
+
+  #navigation::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  #navigation {
+    gap: .15rem .25rem;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .toolbar {
+    gap: .75rem;
+  }
+
+  #navigation {
+    gap: .55rem;
+    padding-inline: .7rem;
+  }
+
+  #navigation a {
+    font-size: .78rem;
+  }
+
+  #brand {
+    gap: .5rem;
+  }
+
+  .brandText strong {
+    font-size: 1.2rem;
+  }
+}
+
+/*# sourceMappingURL=frontend_src_components_mainPage_navBar_style_css_1igg3k2._.single.css.map*/

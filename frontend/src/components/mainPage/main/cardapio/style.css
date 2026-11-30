@@ -33,17 +33,16 @@
     gap: 6px;
     margin: 0 0 3px;
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: .02em;
-    color: #1a2233;
+    color: #334155;
 }
 
 .cardapioDot {
-    width: 0.45rem;
+	width: 0.45rem;
 	height: 0.45rem;
 	border-radius: 50%;
 	background-color: #1D4ED8;
-    flex-shrink: 0;
 }
 
 .cardapioSub {
@@ -227,13 +226,6 @@
         grid-column: 1;
         grid-row: auto;
     }
-
-    .cardapioTag {
-        gap: 10px;
-        font-size: 1rem;
-        font-weight: 800;
-    }
-    .cardapioDot { width: 12px; height: 12px; }
 
     .cardapioBadge {
         justify-self: start;

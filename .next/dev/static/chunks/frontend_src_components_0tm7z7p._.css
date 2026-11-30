@@ -1,0 +1,517 @@
+/* [project]/frontend/src/components/painelNutricionista/RegistrarDesperdicio/registrarDesperdicio.module.css [app-client] (css) */
+.registrarDesperdicio-module__Au7-hG__paper {
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__title {
+  padding: 24px 24px 4px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__heading {
+  color: #000000de;
+  letter-spacing: .15px !important;
+  font-size: 1.25rem !important;
+  font-weight: 500 !important;
+  line-height: 2rem !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__description {
+  color: #000000de;
+  letter-spacing: .17px !important;
+  line-height: 20.02px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__content {
+  padding: 20px 24px 24px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__dayData {
+  background-color: #f7f9fb;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.registrarDesperdicio-module__Au7-hG__dayTitle {
+  color: #000000de;
+  letter-spacing: .1px !important;
+  line-height: 21.98px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__dayValue {
+  color: #000000de;
+  margin-top: 2px;
+  letter-spacing: .15px !important;
+  line-height: 24px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__field .MuiInputBase-root {
+  border-radius: 4px;
+}
+
+.registrarDesperdicio-module__Au7-hG__field .MuiFormHelperText-root {
+  color: #0009;
+  letter-spacing: .4px;
+  margin: 3px 14px 0;
+  font-size: .75rem;
+  line-height: 1.245rem;
+}
+
+.registrarDesperdicio-module__Au7-hG__actions {
+  border-top: 1px solid #e2e8f0;
+  gap: 8px;
+  padding: 16px 24px !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__cancel {
+  color: #1976d2 !important;
+  letter-spacing: .4px !important;
+  min-width: 0 !important;
+  padding: 6px 8px !important;
+  font-size: .875rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5rem !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__submit {
+  letter-spacing: .4px !important;
+  background-color: #4a0d67 !important;
+  border-radius: 4px !important;
+  padding: 6px 16px !important;
+  font-size: .875rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5rem !important;
+}
+
+.registrarDesperdicio-module__Au7-hG__submit:hover {
+  background-color: #4a0d67 !important;
+}
+
+/* [project]/frontend/src/components/NavbarPainel/navbarPainel.module.css [app-client] (css) */
+.navbarPainel-module___BNlyG__appBar {
+  z-index: 1100;
+  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #1565c0 !important;
+  position: fixed !important;
+  box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f !important;
+}
+
+.navbarPainel-module___BNlyG__toolbar {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 64px !important;
+  padding-inline: 8px !important;
+}
+
+.navbarPainel-module___BNlyG__menuButton {
+  color: #fff !important;
+  padding: 12px !important;
+}
+
+.navbarPainel-module___BNlyG__menuIcon {
+  width: 35px;
+  height: 35px;
+}
+
+.navbarPainel-module___BNlyG__restaurantIcon {
+  color: #fff;
+  width: 21px;
+  height: 24px;
+  margin-left: 4px;
+  margin-right: 8px;
+}
+
+.navbarPainel-module___BNlyG__title {
+  color: #fff;
+  letter-spacing: .15px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 2rem;
+}
+
+.navbarPainel-module___BNlyG__spacer {
+  flex-grow: 1;
+}
+
+.navbarPainel-module___BNlyG__avatar {
+  background-color: #673ab7 !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.navbarPainel-module___BNlyG__profileButton {
+  border-radius: 50% !important;
+}
+
+.navbarPainel-module___BNlyG__personIcon {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 600px) {
+  .navbarPainel-module___BNlyG__toolbar {
+    padding-inline: 16px !important;
+  }
+}
+
+/* [project]/frontend/src/components/painelNutricionista/AcoesRapidas/acoesRapidas.module.css [app-client] (css) */
+.acoesRapidas-module__TGlpyq__card {
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--rp-card-shadow) !important;
+  border-radius: 12px !important;
+}
+
+.acoesRapidas-module__TGlpyq__content {
+  padding: 24px !important;
+}
+
+.acoesRapidas-module__TGlpyq__title {
+  color: #0f172a;
+  border-bottom: 3px solid #f1f5f9;
+  padding-bottom: 16px;
+  font-size: 1.125rem !important;
+  font-weight: 700 !important;
+}
+
+.acoesRapidas-module__TGlpyq__actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  padding-top: 24px;
+  display: grid;
+}
+
+.acoesRapidas-module__TGlpyq__button {
+  width: 100%;
+  text-transform: none !important;
+  text-align: center !important;
+  white-space: normal !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 64px !important;
+  padding: 10px 12px !important;
+  font-size: .875rem !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  display: inline-flex !important;
+}
+
+.acoesRapidas-module__TGlpyq__button .MuiButton-startIcon {
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0 !important;
+  display: flex !important;
+}
+
+.acoesRapidas-module__TGlpyq__button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.acoesRapidas-module__TGlpyq__buttonIcon {
+  flex-shrink: 0;
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+}
+
+@media (max-width: 599px) {
+  .acoesRapidas-module__TGlpyq__actions {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .acoesRapidas-module__TGlpyq__button {
+    width: 100%;
+    min-height: 52px !important;
+  }
+}
+
+/* [project]/frontend/src/components/painelNutricionista/CardapioHoje/cardapioHoje.module.css [app-client] (css) */
+.cardapioHoje-module__Kk4jBa__card {
+  border: 1px solid #e2e8f0;
+  box-shadow: var(--rp-card-shadow) !important;
+  border-radius: 12px !important;
+}
+
+.cardapioHoje-module__Kk4jBa__content {
+  padding: 32px !important;
+}
+
+.cardapioHoje-module__Kk4jBa__header {
+  border-bottom: 2px solid #f1f5f9;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  display: flex;
+}
+
+.cardapioHoje-module__Kk4jBa__title {
+  color: #0f172a;
+  font-weight: 700 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__editButton {
+  text-transform: none !important;
+  background-color: #1976d2 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__editButton:hover {
+  background-color: #1565c0 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__editButton svg, .cardapioHoje-module__Kk4jBa__editIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.cardapioHoje-module__Kk4jBa__items {
+  padding-top: 20px;
+}
+
+.cardapioHoje-module__Kk4jBa__itemGrid {
+  flex-wrap: wrap;
+  gap: 12px;
+  display: flex;
+}
+
+.cardapioHoje-module__Kk4jBa__item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0cc;
+  border-radius: 8px;
+  width: calc(50% - 6px);
+  padding: 16px;
+}
+
+.cardapioHoje-module__Kk4jBa__category {
+  letter-spacing: .55px !important;
+  font-size: .6875rem !important;
+  font-weight: 700 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__meal {
+  color: #0f172a;
+  font-weight: 700 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__calories {
+  background-color: #f8fafc;
+  border: 1px solid #e6ecf2;
+  border-radius: 8px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 4px;
+  padding: 14px;
+  display: flex;
+}
+
+.cardapioHoje-module__Kk4jBa__caloriesLabel, .cardapioHoje-module__Kk4jBa__caloriesValue {
+  font-weight: 700 !important;
+}
+
+.cardapioHoje-module__Kk4jBa__caloriesLabel {
+  color: #1976d2;
+}
+
+.cardapioHoje-module__Kk4jBa__caloriesValue {
+  color: #0f172a;
+}
+
+@media (max-width: 599px) {
+  .cardapioHoje-module__Kk4jBa__content {
+    padding: 16px !important;
+  }
+
+  .cardapioHoje-module__Kk4jBa__item {
+    width: 100%;
+  }
+}
+
+/* [project]/frontend/src/components/painelNutricionista/ResumoMetricas/resumoMetricas.module.css [app-client] (css) */
+.resumoMetricas-module__fT5c6W__card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px #0000000d !important;
+}
+
+.resumoMetricas-module__fT5c6W__metrics {
+  flex-direction: row;
+  display: flex;
+}
+
+.resumoMetricas-module__fT5c6W__metric {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+}
+
+.resumoMetricas-module__fT5c6W__secondaryMetric {
+  border-left: 3px solid #f1f5f9;
+}
+
+.resumoMetricas-module__fT5c6W__label {
+  color: #0f172a;
+  letter-spacing: .6px !important;
+  font-size: .75rem !important;
+  font-weight: 900 !important;
+  line-height: 1rem !important;
+}
+
+.resumoMetricas-module__fT5c6W__value {
+  color: #334155;
+  font-size: 1.875rem !important;
+  font-weight: 700 !important;
+}
+
+.resumoMetricas-module__fT5c6W__suffix {
+  color: #64748b;
+  font-weight: 700 !important;
+}
+
+.resumoMetricas-module__fT5c6W__capacity {
+  color: #64748b;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.resumoMetricas-module__fT5c6W__details {
+  margin-top: 20px;
+}
+
+.resumoMetricas-module__fT5c6W__blueText {
+  color: #1d4ed8;
+  font-weight: 700 !important;
+}
+
+.resumoMetricas-module__fT5c6W__grayText {
+  color: #334155;
+  font-weight: 600 !important;
+}
+
+.resumoMetricas-module__fT5c6W__progress {
+  background-color: #e2e8f0 !important;
+  border-radius: 0 !important;
+  height: 4px !important;
+}
+
+.resumoMetricas-module__fT5c6W__progress .MuiLinearProgress-bar {
+  background-color: #1976d2;
+}
+
+@media (max-width: 599px) {
+  .resumoMetricas-module__fT5c6W__metrics {
+    flex-direction: column;
+  }
+
+  .resumoMetricas-module__fT5c6W__secondaryMetric {
+    border-top: 3px solid #f1f5f9;
+    border-left: 0;
+  }
+}
+
+/* [project]/frontend/src/components/painelNutricionista/DashboardNutricionista/dashboardNutricionista.module.css [app-client] (css) */
+.dashboardNutricionista-module__ER_cRW__page {
+  background-color: var(--rp-page-bg);
+  min-height: 100vh;
+}
+
+.dashboardNutricionista-module__ER_cRW__main {
+  width: 100%;
+  max-width: 856px;
+  margin: 0 auto;
+  padding: 96px 24px 32px;
+}
+
+.dashboardNutricionista-module__ER_cRW__heading {
+  margin-bottom: 24px;
+}
+
+.dashboardNutricionista-module__ER_cRW__headingRow {
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  display: flex;
+}
+
+.dashboardNutricionista-module__ER_cRW__title {
+  color: #191c1e;
+  font-size: 1.875rem !important;
+  font-weight: 600 !important;
+  line-height: 2.375rem !important;
+}
+
+.dashboardNutricionista-module__ER_cRW__date {
+  color: #3d445a;
+}
+
+.dashboardNutricionista-module__ER_cRW__updated {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background-color: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  transition: background-color .12s, box-shadow .12s;
+  display: flex;
+  box-shadow: 0 1px 2px #0000000d;
+}
+
+.dashboardNutricionista-module__ER_cRW__updated:hover {
+  background-color: #f8fafc;
+  box-shadow: 0 2px 4px #00000014;
+}
+
+.dashboardNutricionista-module__ER_cRW__updated:focus-visible {
+  outline-offset: 2px;
+  outline: 2px solid #1565c0;
+}
+
+.dashboardNutricionista-module__ER_cRW__updatedIcon {
+  width: 10px;
+  height: 10px;
+}
+
+.dashboardNutricionista-module__ER_cRW__updatedText {
+  color: #334155;
+  font-weight: 700 !important;
+}
+
+.dashboardNutricionista-module__ER_cRW__sections {
+  flex-direction: column;
+  gap: 20px;
+  display: flex;
+}
+
+@media (max-width: 599px) {
+  .dashboardNutricionista-module__ER_cRW__sections {
+    gap: 16px;
+  }
+
+  .dashboardNutricionista-module__ER_cRW__main {
+    padding: 96px 16px 32px;
+  }
+
+  .dashboardNutricionista-module__ER_cRW__headingRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboardNutricionista-module__ER_cRW__title {
+    font-size: 1.625rem !important;
+  }
+}
+
+/*# sourceMappingURL=frontend_src_components_0tm7z7p._.css.map*/
