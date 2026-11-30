@@ -281,7 +281,7 @@ const PainelNutricionista = () => {
                   size="small"
                   sx={{ fontSize: 10, textTransform: "none", height: 24 }}
                 >
-                  Gerar Cardápio
+                  Copiar Do Histórico
                 </Button>
                 <Button
                   variant="contained"
@@ -647,7 +647,7 @@ export default HistricoDeCardpios;
 
 ### 2. Formulário Principal
 - **Card container:** MUI `<Card variant="outlined">` englobando o formulário.
-- **Cabeçalho do Card:** Título com o dia ativo (ex: "Cardápio: Quarta-feira, 23/09") e os botões "Gerar Cardápio" e "Copiar Do Histórico" (MUI `<Button variant="contained">`).
+- **Cabeçalho do Card:** Título com o dia ativo (ex: "Cardápio: Quarta-feira, 23/09") e o botão "Copiar Do Histórico" (MUI `<Button variant="contained">`). A geração semanal fica no painel `/painel-nutricionista-cardapio`, junto ao botão “Anterior”.
 - **Grid de Campos:** Usar MUI `<Grid container spacing={2}>` ou `<Stack direction="row" flexWrap="wrap">`.
 - **Inputs:** 9 campos no total. Usar MUI `<TextField variant="standard" fullWidth>` (apenas com a linha inferior). Rótulos pequenos acima das linhas.
 - **Rodapé do formulário:** MUI `<Button variant="contained" color="success" size="large" fullWidth>` ("SALVAR CARDÁPIO").

@@ -75,6 +75,61 @@ class SemanaServiceTest {
     }
 
     @Test
+    @DisplayName("Geração substitui os cinco slots, normaliza a data e preserva métricas")
+    void geraSemanaExistentePreservandoMetricas() {
+        var semana = SemanaFactory.criarSemanaValida();
+        semana.setData(SEGUNDA);
+        semana.setDesperdicio(new ArrayList<>(List.of(1.0, 2.0, 3.0, 4.0, 5.0)));
+        semana.setFichasVendidas(new ArrayList<>(List.of(10, 20, 30, 40, 50)));
+        var refeicoesGeradas = refeicoesDistintas();
+        when(repository.findByDataForUpdate(SEGUNDA)).thenReturn(Optional.of(semana));
+        when(refeicoes.findAll()).thenReturn(refeicoesGeradas);
+        doNothing().when(repository).flush();
+        aceitaSalvar();
+
+        var resposta = service.gerar(SEGUNDA.plusDays(2));
+
+        assertEquals(SEGUNDA, resposta.data());
+        assertEquals(List.of(1.0, 2.0, 3.0, 4.0, 5.0), resposta.desperdicio());
+        assertEquals(List.of(10, 20, 30, 40, 50), resposta.fichasVendidas());
+        assertEquals(5, resposta.cardapio().size());
+        assertEquals(5, resposta.cardapio().stream().map(RefeicaoResponseDTO::proteina).distinct().count());
+        assertTrue(resposta.cardapio().stream().allMatch(item -> refeicoesGeradas.stream()
+                .anyMatch(refeicao -> refeicao.getProteina().equals(item.proteina()))));
+        verify(repository).findByDataForUpdate(SEGUNDA);
+        verify(repository).flush();
+        verify(repository).save(semana);
+    }
+
+    @Test
+    @DisplayName("Geração cria uma semana ausente sem métricas")
+    void geraSemanaAusente() {
+        var refeicoesGeradas = refeicoesDistintas();
+        when(repository.findByDataForUpdate(SEGUNDA)).thenReturn(Optional.empty());
+        when(refeicoes.findAll()).thenReturn(refeicoesGeradas);
+        aceitaSalvar();
+
+        var resposta = service.gerar(SEGUNDA);
+
+        assertEquals(SEGUNDA, resposta.data());
+        assertTrue(resposta.desperdicio().isEmpty());
+        assertTrue(resposta.fichasVendidas().isEmpty());
+        assertEquals(5, resposta.cardapio().stream().filter(java.util.Objects::nonNull).count());
+        verify(repository).save(any(Semana.class));
+    }
+
+    @Test
+    @DisplayName("Geração falha sem salvar quando não existem cinco refeições distintas")
+    void rejeitaCatalogoInsuficiente() {
+        when(refeicoes.findAll()).thenReturn(List.of(refeicao("Frango"), refeicao("Frango"), refeicao("Carne")));
+
+        assertThrows(IllegalStateException.class, () -> service.gerar(SEGUNDA));
+
+        verify(repository, never()).save(any());
+        verifyNoInteractions(repository);
+    }
+
+    @Test
     @DisplayName("Cardápio e desperdício nulos viram cinco lacunas e lista vazia")
     void normalizaListasNulas() {
         aceitaSalvar();
@@ -397,6 +452,17 @@ class SemanaServiceTest {
 
     private void aceitaSalvar() {
         when(repository.save(any(Semana.class))).thenAnswer(invocacao -> invocacao.getArgument(0));
+    }
+
+    private static List<com.batutinhas.restaurante_pop.model.Refeicao> refeicoesDistintas() {
+        return List.of(refeicao("Frango"), refeicao("Carne"), refeicao("Peixe"), refeicao("Lentilha"), refeicao("Ovo"));
+    }
+
+    private static com.batutinhas.restaurante_pop.model.Refeicao refeicao(String proteina) {
+        var refeicao = new com.batutinhas.restaurante_pop.model.Refeicao();
+        refeicao.setProteina(proteina);
+        refeicao.setGuarnicao("Guarnição " + proteina);
+        return refeicao;
     }
 
     private static SemanaCreateRequestDTO criacao(List<RefeicaoRequestDTO> cardapio, List<Integer> fichas) {

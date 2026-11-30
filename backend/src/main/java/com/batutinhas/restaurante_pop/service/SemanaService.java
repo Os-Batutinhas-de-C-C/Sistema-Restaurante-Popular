@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
 @Service
@@ -79,6 +80,41 @@ public class SemanaService {
             replaceCardapio(semana, request.cardapio());
             return toResponseDTO(semanaRepository.save(semana));
         });
+    }
+
+    @Transactional
+    public SemanaResponseDTO gerar(LocalDate dataReferencia) {
+        if (dataReferencia == null) {
+            throw new IllegalArgumentException("A data da semana é obrigatória.");
+        }
+        LocalDate segunda = dataReferencia.with(DayOfWeek.MONDAY);
+        List<Refeicao> opcoes = new ArrayList<>(refeicaoRepository.findAll());
+        if (opcoes.size() < Semana.QUANTIDADE_DIAS_UTEIS) {
+            throw new IllegalStateException("Ainda não há cinco refeições disponíveis para gerar o cardápio.");
+        }
+
+        Collections.shuffle(opcoes, ThreadLocalRandom.current());
+        List<Refeicao> selecionadas = new ArrayList<>(Semana.QUANTIDADE_DIAS_UTEIS);
+        for (Refeicao opcao : opcoes) {
+            if (selecionadas.stream().noneMatch(opcao::equals)) selecionadas.add(opcao);
+            if (selecionadas.size() == Semana.QUANTIDADE_DIAS_UTEIS) break;
+        }
+        if (selecionadas.size() < Semana.QUANTIDADE_DIAS_UTEIS) {
+            throw new IllegalStateException("Ainda não há cinco refeições distintas para gerar o cardápio.");
+        }
+
+        Optional<Semana> semanaExistente = semanaRepository.findByDataForUpdate(segunda);
+        Semana semana = semanaExistente.orElseGet(() -> {
+            Semana novaSemana = new Semana();
+            novaSemana.setData(segunda);
+            return novaSemana;
+        });
+        if (semanaExistente.isPresent()) {
+            semana.setCardapio(new ArrayList<>(Collections.nCopies(Semana.QUANTIDADE_DIAS_UTEIS, null)));
+            semanaRepository.flush();
+        }
+        semana.setCardapio(selecionadas);
+        return toResponseDTO(semanaRepository.save(semana));
     }
 
     private void replaceCardapio(Semana semana, List<RefeicaoRequestDTO> requestItems) {

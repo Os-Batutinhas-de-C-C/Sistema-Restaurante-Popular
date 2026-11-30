@@ -1,6 +1,8 @@
 package com.batutinhas.restaurante_pop;
 
 import com.batutinhas.restaurante_pop.model.CredencialAutenticacao;
+import com.batutinhas.restaurante_pop.model.Refeicao;
+import com.batutinhas.restaurante_pop.model.Semana;
 import com.batutinhas.restaurante_pop.model.Usuario;
 import com.batutinhas.restaurante_pop.repository.EstoqueRepository;
 import com.batutinhas.restaurante_pop.repository.MensagemRepository;
@@ -98,6 +100,42 @@ class DtoApiIntegrationTests {
         assertEquals(400, duplicate.statusCode(), duplicate.body());
         assertEquals(1, semanaRepository.count());
         assertEquals(1, refeicaoRepository.count());
+    }
+
+    @Test
+    void generationReplacesWeekMenuAndPreservesMetricsOrCreatesMissingWeek() throws Exception {
+        var catalogo = new java.util.ArrayList<Refeicao>();
+        for (String proteina : java.util.List.of("Frango", "Carne", "Peixe", "Lentilha", "Ovo")) {
+            Refeicao refeicao = new Refeicao();
+            refeicao.setProteina(proteina);
+            refeicao.setGuarnicao("Guarnição " + proteina);
+            refeicao.setCalorias(600);
+            catalogo.add(refeicaoRepository.save(refeicao));
+        }
+
+        Semana existente = new Semana();
+        existente.setData(java.time.LocalDate.of(2026, 11, 2));
+        existente.setDesperdicio(new java.util.ArrayList<>(java.util.List.of(1.0, 2.0, 3.0, 4.0, 5.0)));
+        existente.setFichasVendidas(new java.util.ArrayList<>(java.util.List.of(10, 20, 30, 40, 50)));
+        existente.setCardapio(java.util.Arrays.asList(catalogo.getFirst(), null, null, null, null));
+        semanaRepository.save(existente);
+
+        HttpResponse<String> replaced = request("POST", "/api/semanas/2026-11-04/gerar", nutricionista, null);
+        assertEquals(200, replaced.statusCode(), replaced.body());
+        assertTrue(replaced.body().contains("\"data\":\"2026-11-02\""));
+        assertTrue(replaced.body().contains("\"desperdicio\":[1.0,2.0,3.0,4.0,5.0]"));
+        assertTrue(replaced.body().contains("\"fichasVendidas\":[10,20,30,40,50]"));
+        assertTrue(replaced.body().contains("\"cardapio\":[{"));
+        var persisted = semanaRepository.findByData(java.time.LocalDate.of(2026, 11, 2)).orElseThrow();
+        assertEquals(5, persisted.getCardapio().stream().filter(java.util.Objects::nonNull).count());
+        assertEquals(5, persisted.getCardapio().stream().map(Refeicao::getProteina).distinct().count());
+
+        HttpResponse<String> created = request("POST", "/api/semanas/2026-11-12/gerar", nutricionista, null);
+        assertEquals(200, created.statusCode(), created.body());
+        assertTrue(created.body().contains("\"data\":\"2026-11-09\""));
+        assertEquals(2, semanaRepository.count());
+        assertEquals(5, semanaRepository.findByData(java.time.LocalDate.of(2026, 11, 9)).orElseThrow()
+                .getCardapio().stream().filter(java.util.Objects::nonNull).count());
     }
 
     @Test

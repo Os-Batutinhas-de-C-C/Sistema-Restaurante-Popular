@@ -35,6 +35,11 @@ public class SemanaController {
         return ResponseEntity.ok(semanaService.create(request));
     }
 
+    @PostMapping("/{data}/gerar")
+    public ResponseEntity<SemanaResponseDTO> gerarCardapio(@PathVariable LocalDate data) {
+        return ResponseEntity.ok(semanaService.gerar(data));
+    }
+
     @PutMapping("/{data}")
     public ResponseEntity<SemanaResponseDTO> updateSemana(
             @PathVariable LocalDate data,

@@ -64,6 +64,7 @@ Os nomes abaixo identificam os tipos lógicos esperados; a implementação pode 
 | `GET /api/semanas` | Sem corpo | `200`, lista de `SemanaResponseDTO` | Papel `NUTRICIONISTA` |
 | `POST /api/semanas` | `SemanaCreateRequestDTO` | `200`, `SemanaResponseDTO` | Papel `NUTRICIONISTA` |
 | `PUT /api/semanas/{data}` | `data` como segunda-feira (`LocalDate`); corpo `SemanaUpdateRequestDTO` | `200`, `SemanaResponseDTO`; `404` se a semana não existir | Papel `NUTRICIONISTA` |
+| `POST /api/semanas/{data}/gerar` | `data` como dia de referência (`LocalDate`); sem corpo | `200`, `SemanaResponseDTO` com cinco refeições; `400` se o catálogo for insuficiente | Papel `NUTRICIONISTA` |
 | `GET /api/cardapios/publicos` | Sem corpo | `200`, lista de datas e refeições; sem métricas administrativas | Público |
 | `GET /api/refeicoes` | Sem corpo | `200`, lista de `RefeicaoResponseDTO` | Papel `NUTRICIONISTA` |
 | `POST /api/refeicoes` | `RefeicaoCreateRequestDTO` | `200`, `RefeicaoResponseDTO` | Papel `NUTRICIONISTA` |
@@ -82,6 +83,8 @@ Os nomes abaixo identificam os tipos lógicos esperados; a implementação pode 
 | `DELETE /api/estoque/{idMaterial}` | Sem corpo | `204`, sem corpo; `404` se não existir | Papel `NUTRICIONISTA` |
 
 O relacionamento de cardápios é muitos-para-muitos: uma semana contém cinco posições de segunda a sexta; cada posição recebe uma refeição ou `null`, e a refeição pode estar associada a semanas diferentes ou a nenhuma. `Semana.data` deve ser a segunda-feira. O DTO de refeição não contém `semanaId`. Referências existentes usam somente `idRefeicao`; criação inline envia os campos da refeição sem ID. Dados legados sem posição são migrados em ordem crescente de `refeicao_id`, conforme decisão aprovada, mesmo que os dias resultantes possam estar incorretos. `POST /api/noticias` associa a notícia ao usuário autenticado; o cliente não escolhe o autor no corpo.
+
+`POST /api/semanas/{data}/gerar` aceita uma data de referência, normaliza-a para a segunda-feira da semana e escolhe cinco composições distintas existentes. Substitui os slots de segunda a sexta atomicamente, preservando as métricas da semana existente; se a semana não existir, cria-a sem métricas. No startup, o backend completa idempotentemente o catálogo até cinco refeições com sugestões fictícias apenas quando necessário, sem alterar composições já cadastradas.
 
 As linhas legadas de desperdício e fichas também não tinham dia/posição persistidos. A migração atribui posições pela ordem física atual das linhas PostgreSQL, decisão aprovada pelo solicitante; os dias históricos podem ficar incorretos.
 
