@@ -1,5 +1,5 @@
 html {
-  font-size: 18px;
+  font-size: calc(18px * var(--accessibility-font-scale, 1));
 }
 
 :root {
