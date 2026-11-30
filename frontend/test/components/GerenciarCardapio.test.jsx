@@ -45,12 +45,15 @@ describe("GerenciarCardapio", () => {
         expect(screen.getByRole("button", { name: "Gerar sugestão" })).toBeInTheDocument();
         expect(screen.getByRole("button", { name: "Copiar Do Histórico" })).toBeInTheDocument();
 
-        fireEvent.click(screen.getByRole("button", { name: "Gerar sugestão" }));
+        const botaoSugestao = screen.getByRole("button", { name: "Gerar sugestão" });
+        await waitFor(() => expect(botaoSugestao).toBeEnabled());
+        fireEvent.click(botaoSugestao);
         await waitFor(() => expect(sugerirRefeicaoDiaApi).toHaveBeenCalledWith("2026-11-09", "2026-11-09", null));
         await waitFor(() => expect(screen.getByRole("textbox", { name: "Prato Proteico" })).toHaveValue("Peixe"));
         expect(salvarCardapioDia).not.toHaveBeenCalled();
 
-        fireEvent.click(screen.getByRole("button", { name: "Gerar sugestão" }));
+        await waitFor(() => expect(botaoSugestao).toBeEnabled());
+        fireEvent.click(botaoSugestao);
         await waitFor(() => expect(sugerirRefeicaoDiaApi).toHaveBeenNthCalledWith(2, "2026-11-09", "2026-11-09", 73));
 
         fireEvent.change(campo, { target: { value: "Frango revisado" } });

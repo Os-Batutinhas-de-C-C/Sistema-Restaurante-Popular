@@ -1,6 +1,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const { Builder, By, until } = require("selenium-webdriver");
+const chrome = require("selenium-webdriver/chrome");
 
 const baseUrl = process.env.FRONTEND_BASE_URL || "http://localhost:3000";
 const outputDir = path.resolve(__dirname, "../../test-reports/selenium");
@@ -36,7 +37,11 @@ async function screenshot(driver, name) {
 
 async function run() {
   await fs.mkdir(outputDir, { recursive: true });
-  let driver = await new Builder().forBrowser("chrome").build();
+  const chromeOptions = new chrome.Options();
+  if (process.env.CI === "true") {
+    chromeOptions.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage");
+  }
+  let driver = await new Builder().forBrowser("chrome").setChromeOptions(chromeOptions).build();
   const results = [];
 
   async function scenario(name, callback) {
