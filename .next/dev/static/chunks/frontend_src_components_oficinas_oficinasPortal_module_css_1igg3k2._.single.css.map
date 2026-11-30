@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/frontend/src/components/oficinas/oficinasPortal.module.css"],"sourcesContent":[".root {\r\n    width: 80%;\r\n    min-width: 0;\r\n}\r\n\r\n.surface {\r\n    display: flex;\r\n    flex-direction: column;\r\n    gap: 24px;\r\n    width: 100%;\r\n    min-width: 0;\r\n    padding: 16px;\r\n    background: #fff;\r\n    border: 1px solid #e3e7ee;\r\n    border-radius: 14px;\r\n    box-shadow: 0 1px 3px rgb(16 24 40 / 6%);\r\n}\r\n\r\n@media (max-width: 767px) {\r\n    .root {\r\n        width: 90%;\r\n    }\r\n\r\n    .surface {\r\n        gap: 20px;\r\n        padding: 16px;\r\n    }\r\n}\r\n"],"names":[],"mappings":"AAAA;;;;;AAKA;;;;;;;;;;;;;AAaA;EACI;;;;EAIA"}}]
-}

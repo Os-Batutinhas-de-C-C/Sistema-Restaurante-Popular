@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/frontend/src/components/oficinas/paginaOficinasGestor.module.css"],"sourcesContent":[".page {\r\n    min-height: 100vh;\r\n    background-color: #f7f9fb;\r\n}\r\n\r\n.main {\r\n    width: 100%;\r\n    max-width: 1240px;\r\n    margin: 0 auto;\r\n    padding: 96px 32px 40px;\r\n}\r\n\r\n.title {\r\n    color: #191c1e;\r\n    font-weight: 700 !important;\r\n}\r\n\r\n@media (max-width: 599px) {\r\n    .main {\r\n        padding: 88px 16px 32px;\r\n    }\r\n}\r\n"],"names":[],"mappings":"AAAA;;;;;AAKA;;;;;;;AAOA;;;;;AAKA;EACI"}}]
-}
