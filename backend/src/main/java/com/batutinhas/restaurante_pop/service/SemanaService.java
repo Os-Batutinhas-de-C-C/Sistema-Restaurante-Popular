@@ -6,6 +6,7 @@ import com.batutinhas.restaurante_pop.dto.CardapioPublicoResponseDTO;
 import com.batutinhas.restaurante_pop.dto.SemanaCreateRequestDTO;
 import com.batutinhas.restaurante_pop.dto.SemanaResponseDTO;
 import com.batutinhas.restaurante_pop.dto.SemanaUpdateRequestDTO;
+import com.batutinhas.restaurante_pop.exception.CardapioSugestaoException;
 import com.batutinhas.restaurante_pop.model.Refeicao;
 import com.batutinhas.restaurante_pop.model.Semana;
 import com.batutinhas.restaurante_pop.repository.RefeicaoRepository;
@@ -16,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.DayOfWeek;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -79,6 +81,48 @@ public class SemanaService {
             replaceCardapio(semana, request.cardapio());
             return toResponseDTO(semanaRepository.save(semana));
         });
+    }
+
+    @Transactional
+    public SemanaResponseDTO gerar(LocalDate data) {
+        requireMonday(data);
+        List<Semana> historico = semanaRepository.findAllByOrderByDataAsc();
+        List<Refeicao> selecionadas = CardapioSugestaoSelector.selecionarSemana(historico)
+                .orElseThrow(() -> new CardapioSugestaoException(
+                        "NO_SUGGESTIONS", "Não há cinco refeições completas e distintas no histórico."));
+
+        Optional<Semana> existente = semanaRepository.findByDataForUpdate(data);
+        Semana semana = existente.orElseGet(() -> {
+            Semana nova = new Semana();
+            nova.setData(data);
+            return nova;
+        });
+        if (existente.isPresent()) {
+            semana.setCardapio(new ArrayList<>(Collections.nCopies(Semana.QUANTIDADE_DIAS_UTEIS, null)));
+            semanaRepository.saveAndFlush(semana);
+        }
+        semana.setCardapio(selecionadas);
+        return toResponseDTO(semanaRepository.save(semana));
+    }
+
+    @Transactional(readOnly = true)
+    public RefeicaoResponseDTO sugerir(LocalDate dataSemana, LocalDate dataDia, Long idSugestaoAnterior) {
+        requireMonday(dataSemana);
+        if (dataDia == null || dataDia.isBefore(dataSemana) || dataDia.isAfter(dataSemana.plusDays(4))) {
+            throw new IllegalArgumentException("A data selecionada deve ser um dia útil da semana informada.");
+        }
+
+        List<Semana> historico = semanaRepository.findAllByOrderByDataAsc();
+        Semana semanaSelecionada = historico.stream()
+                .filter(semana -> dataSemana.equals(semana.getData()))
+                .findFirst()
+                .orElse(null);
+        int indiceDia = Math.toIntExact(ChronoUnit.DAYS.between(dataSemana, dataDia));
+        Refeicao sugestao = CardapioSugestaoSelector.sugerirDia(
+                        historico, semanaSelecionada, indiceDia, idSugestaoAnterior)
+                .orElseThrow(() -> new CardapioSugestaoException(
+                        "NO_SUGGESTIONS", "Não há uma refeição completa disponível para este dia."));
+        return toResponseDTO(sugestao);
     }
 
     private void replaceCardapio(Semana semana, List<RefeicaoRequestDTO> requestItems) {

@@ -1,10 +1,10 @@
-import { ContentCopy } from "@mui/icons-material";
+import { AutoAwesome, ContentCopy } from "@mui/icons-material";
 import { Box, Button, Card, CircularProgress, Stack, TextField, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { camposCardapio } from "../../../services/gerenciamentoCardapioService";
 import styles from "./formularioCardapio.module.css";
 
-export default function FormularioCardapio({ dia, data, valores, onChange, onSave, onOpenHistory, saving }) {
+export default function FormularioCardapio({ dia, data, valores, onChange, onSave, onOpenHistory, onSuggest, suggesting, saving }) {
     const dataFormatada = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit" }).format(new Date(`${data}T12:00:00`));
     const diaFormatado = dia.charAt(0).toUpperCase() + dia.slice(1);
     return (
@@ -17,6 +17,9 @@ export default function FormularioCardapio({ dia, data, valores, onChange, onSav
                     <Typography variant="body2" color="text.secondary">Defina a composição nutricional para o almoço.</Typography>
                 </Box>
                 <Stack direction={{ xs: "column", md: "row" }} className={styles.actions}>
+                    <Button variant="outlined" size="small" startIcon={suggesting ? <CircularProgress size={16} /> : <AutoAwesome />} onClick={onSuggest} disabled={saving} sx={{ textTransform: "none" }}>
+                        {suggesting ? "Gerando sugestão..." : "Gerar sugestão"}
+                    </Button>
                     <Button variant="contained" size="small" startIcon={<ContentCopy />} onClick={onOpenHistory} disabled={saving} sx={{ textTransform: "none" }}>
                         Copiar Do Histórico
                     </Button>

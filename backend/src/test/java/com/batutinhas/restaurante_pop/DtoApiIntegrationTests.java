@@ -101,6 +101,97 @@ class DtoApiIntegrationTests {
     }
 
     @Test
+    void weeklyGenerationCreatesOrReplacesWeekAndKeepsMetrics() throws Exception {
+        String seed = "{\"data\":\"2026-10-12\",\"desperdicio\":[2.5],\"fichasVendidas\":[10,11,12,13,14],\"cardapio\":["
+                + completeMealJson(1) + "," + completeMealJson(2) + "," + completeMealJson(3) + ","
+                + completeMealJson(4) + "," + completeMealJson(5) + "]}";
+        HttpResponse<String> created = request("POST", "/api/semanas", nutricionista, seed);
+        assertEquals(200, created.statusCode(), created.body());
+        HttpResponse<String> metrics = request("PUT", "/api/semanas/2026-10-12", nutricionista,
+                "{\"desperdicio\":[2.5],\"fichasVendidas\":[10,11,12,13,14],\"cardapio\":["
+                        + completeMealJson(1) + "," + completeMealJson(2) + "," + completeMealJson(3) + ","
+                        + completeMealJson(4) + "," + completeMealJson(5) + "]}");
+        assertEquals(200, metrics.statusCode(), metrics.body());
+
+        HttpResponse<String> generated = request("POST", "/api/semanas/2026-10-19/gerar", nutricionista, null);
+        assertEquals(200, generated.statusCode(), generated.body());
+        assertTrue(generated.body().contains("\"data\":\"2026-10-19\""));
+        assertEquals(5, generated.body().split("\"idRefeicao\":").length - 1);
+
+        HttpResponse<String> replaced = request("POST", "/api/semanas/2026-10-12/gerar", nutricionista, null);
+        assertEquals(200, replaced.statusCode(), replaced.body());
+        assertTrue(replaced.body().contains("\"desperdicio\":[2.5]"));
+        assertTrue(replaced.body().contains("\"fichasVendidas\":[10,11,12,13,14]"));
+        assertEquals(2, semanaRepository.count());
+        assertEquals(5, refeicaoRepository.count());
+        assertEquals(401, request("POST", "/api/semanas/2026-10-26/gerar", null, null).statusCode());
+        assertEquals(403, request("POST", "/api/semanas/2026-10-26/gerar", caixa, null).statusCode());
+        assertEquals(400, request("POST", "/api/semanas/2026-10-20/gerar", nutricionista, null).statusCode());
+    }
+
+    @Test
+    void weeklyGenerationReturnsNoSuggestionsWithoutChangingWeeks() throws Exception {
+        HttpResponse<String> created = request("POST", "/api/semanas", nutricionista,
+                "{\"data\":\"2026-10-12\",\"cardapio\":[{\"proteina\":\"Frango\",\"calorias\":450},null,null,null,null]}");
+        assertEquals(200, created.statusCode(), created.body());
+
+        HttpResponse<String> response = request("POST", "/api/semanas/2026-10-12/gerar", nutricionista, null);
+
+        assertEquals(409, response.statusCode(), response.body());
+        assertTrue(response.body().contains("\"code\":\"NO_SUGGESTIONS\""));
+        assertEquals(1, semanaRepository.count());
+        assertEquals(1, refeicaoRepository.count());
+    }
+
+    @Test
+    void dailySuggestionSkipsOtherWeekdaysAndAvoidsPreviousChoiceWithoutSaving() throws Exception {
+        HttpResponse<String> firstWeek = request("POST", "/api/semanas", nutricionista,
+                "{\"data\":\"2026-10-12\",\"cardapio\":[" + completeMealJson(1) + ","
+                        + completeMealJson(2) + "," + completeMealJson(3) + "," + completeMealJson(4) + ","
+                        + completeMealJson(5) + "]}");
+        assertEquals(200, firstWeek.statusCode(), firstWeek.body());
+        long firstMealId = longField(firstWeek.body(), "idRefeicao");
+        HttpResponse<String> secondWeek = request("POST", "/api/semanas", nutricionista,
+                "{\"data\":\"2026-10-19\",\"cardapio\":[" + completeMealJson(6) + ",null,null,null,null]}");
+        assertEquals(200, secondWeek.statusCode(), secondWeek.body());
+        long sixthMealId = longField(secondWeek.body(), "idRefeicao");
+
+        HttpResponse<String> suggestion = request("POST",
+                "/api/semanas/2026-10-12/dias/2026-10-12/sugestao", nutricionista,
+                "{\"idSugestaoAnterior\":" + firstMealId + "}");
+        assertEquals(200, suggestion.statusCode(), suggestion.body());
+        assertTrue(suggestion.body().contains("\"idRefeicao\":" + sixthMealId));
+        assertTrue(suggestion.body().contains("\"proteina\":\"Proteína 6\""));
+
+        HttpResponse<String> regenerated = request("POST",
+                "/api/semanas/2026-10-12/dias/2026-10-12/sugestao", nutricionista,
+                "{\"idSugestaoAnterior\":" + sixthMealId + "}");
+        assertEquals(200, regenerated.statusCode(), regenerated.body());
+        assertTrue(regenerated.body().contains("\"idRefeicao\":" + firstMealId));
+        assertEquals(2, semanaRepository.count());
+        assertEquals(6, refeicaoRepository.count());
+        assertEquals(400, request("POST", "/api/semanas/2026-10-12/dias/2026-10-17/sugestao", nutricionista, null).statusCode());
+        assertEquals(401, request("POST", "/api/semanas/2026-10-12/dias/2026-10-12/sugestao", null, null).statusCode());
+        assertEquals(403, request("POST", "/api/semanas/2026-10-12/dias/2026-10-12/sugestao", caixa, null).statusCode());
+    }
+
+    @Test
+    void dailySuggestionReturnsNoSuggestionsWhenOtherDaysUseAllCandidates() throws Exception {
+        HttpResponse<String> created = request("POST", "/api/semanas", nutricionista,
+                "{\"data\":\"2026-10-12\",\"cardapio\":[null," + completeMealJson(2) + ","
+                        + completeMealJson(3) + "," + completeMealJson(4) + "," + completeMealJson(5) + "]}");
+        assertEquals(200, created.statusCode(), created.body());
+
+        HttpResponse<String> response = request("POST",
+                "/api/semanas/2026-10-12/dias/2026-10-12/sugestao", nutricionista, null);
+
+        assertEquals(409, response.statusCode(), response.body());
+        assertTrue(response.body().contains("\"code\":\"NO_SUGGESTIONS\""));
+        assertEquals(1, semanaRepository.count());
+        assertEquals(4, refeicaoRepository.count());
+    }
+
+    @Test
     void mealCanBeSharedByWeeksWithoutAWeekIdInMealDtos() throws Exception {
         HttpResponse<String> meal = request("POST", "/api/refeicoes", nutricionista,
                 "{\"proteina\":\"Peixe\",\"guarnicao\":\"Arroz\",\"acompanhamento1\":\"Feijao\",\"acompanhamento2\":\"Salada\",\"suco\":\"Caju\",\"sobremesa\":\"Fruta\",\"opcaoProteica\":\"Ovo\",\"calorias\":450}");
@@ -287,6 +378,8 @@ class DtoApiIntegrationTests {
     void securityRulesRemainInForce() throws Exception {
         assertEquals(401, request("GET", "/api/semanas", null, null).statusCode());
         assertEquals(403, request("GET", "/api/semanas", caixa, null).statusCode());
+        assertEquals(401, request("POST", "/api/semanas/2026-10-12/dias/2026-10-12/sugestao", null, null).statusCode());
+        assertEquals(403, request("POST", "/api/semanas/2026-10-12/dias/2026-10-12/sugestao", caixa, null).statusCode());
         assertEquals(200, request("GET", "/api/mensagens", caixa, null).statusCode());
     }
 
@@ -320,6 +413,14 @@ class DtoApiIntegrationTests {
 
     private String weekJson(String date, long mealId) {
         return "{\"data\":\"" + date + "\",\"desperdicio\":[1.5],\"fichasVendidas\":[10],\"cardapio\":[{\"idRefeicao\":" + mealId + "},null,null,null,null]}";
+    }
+
+    private static String completeMealJson(int number) {
+        return "{\"proteina\":\"Proteína " + number + "\",\"guarnicao\":\"Guarnição " + number
+                + "\",\"acompanhamento1\":\"Acompanhamento " + number + "\",\"acompanhamento2\":\"Acompanhamento B "
+                + number + "\",\"suco\":\"Suco " + number + "\",\"sobremesa\":\"Sobremesa " + number
+                + "\",\"opcaoProteica\":\"Opção " + number + "\",\"saladaDoDia\":\"Salada " + number
+                + "\",\"calorias\":450}";
     }
 
     private String tokenFor(Usuario user) throws Exception {

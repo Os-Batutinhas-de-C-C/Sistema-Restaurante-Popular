@@ -7,6 +7,7 @@ import com.batutinhas.restaurante_pop.dto.SemanaCreateRequestDTO;
 import com.batutinhas.restaurante_pop.dto.SemanaUpdateRequestDTO;
 import com.batutinhas.restaurante_pop.factory.RefeicaoFactory;
 import com.batutinhas.restaurante_pop.factory.SemanaFactory;
+import com.batutinhas.restaurante_pop.exception.CardapioSugestaoException;
 import com.batutinhas.restaurante_pop.model.Semana;
 import com.batutinhas.restaurante_pop.repository.RefeicaoRepository;
 import com.batutinhas.restaurante_pop.repository.SemanaRepository;
@@ -72,6 +73,42 @@ class SemanaServiceTest {
         verify(repository).findByDataForUpdate(SEGUNDA);
         verifyNoMoreInteractions(repository);
         verifyNoInteractions(refeicoes);
+    }
+
+    @Test
+    @DisplayName("Geração cria semana com cinco refeições do histórico preservando métricas existentes")
+    void geraSemanaEConservaMetricas() {
+        Semana semanaExistente = semanaComCincoRefeicoes(SEGUNDA);
+        semanaExistente.setDesperdicio(List.of(2.5));
+        semanaExistente.setFichasVendidas(List.of(10, 11, 12, 13, 14));
+        when(repository.findAllByOrderByDataAsc()).thenReturn(List.of(semanaExistente));
+        when(repository.findByDataForUpdate(SEGUNDA)).thenReturn(Optional.of(semanaExistente));
+        when(repository.save(any(Semana.class))).thenAnswer(invocacao -> invocacao.getArgument(0));
+
+        var resposta = service.gerar(SEGUNDA);
+
+        assertEquals(SEGUNDA, resposta.data());
+        assertEquals(5, resposta.cardapio().size());
+        assertTrue(resposta.cardapio().stream().allMatch(java.util.Objects::nonNull));
+        assertEquals(List.of(2.5), resposta.desperdicio());
+        assertEquals(List.of(10, 11, 12, 13, 14), resposta.fichasVendidas());
+        verify(repository).save(semanaExistente);
+    }
+
+    @Test
+    @DisplayName("Histórico insuficiente não cria nem modifica a semana solicitada")
+    void geracaoComHistoricoInsuficienteNaoSalva() {
+        Semana historico = new Semana();
+        historico.setData(SEGUNDA);
+        historico.setCardapio(new ArrayList<>(Collections.nCopies(5, null)));
+        when(repository.findAllByOrderByDataAsc()).thenReturn(List.of(historico));
+
+        CardapioSugestaoException exception = assertThrows(CardapioSugestaoException.class,
+                () -> service.gerar(SEGUNDA));
+        assertEquals("NO_SUGGESTIONS", exception.getCode());
+
+        verify(repository, never()).findByDataForUpdate(any());
+        verify(repository, never()).save(any());
     }
 
     @Test
@@ -246,7 +283,7 @@ class SemanaServiceTest {
         assertEquals(Arrays.asList(null, null,
                 new RefeicaoResponseDTO(0, "Frango", "Farofa", "Arroz", "Feijão", "Caju", "Fruta", "Ovo", 650, "Alface"),
                 null, null), resposta.cardapio());
-        verifyNoInteractions(refeicoes);
+        verify(refeicoes).findByComposicao("Frango", "Farofa", "Arroz", "Feijão", "Caju", "Fruta", "Ovo", "Alface");
     }
 
     @Test
@@ -407,6 +444,26 @@ class SemanaServiceTest {
         var cardapio = new ArrayList<RefeicaoRequestDTO>(Collections.nCopies(5, null));
         cardapio.set(posicao, refeicao);
         return cardapio;
+    }
+
+    private static Semana semanaComCincoRefeicoes(LocalDate data) {
+        Semana semana = new Semana();
+        semana.setData(data);
+        List<com.batutinhas.restaurante_pop.model.Refeicao> cardapio = new ArrayList<>();
+        for (int i = 1; i <= 5; i++) {
+            var refeicao = RefeicaoFactory.criarRefeicaoEntidadeValida();
+            refeicao.setProteina("Proteína " + i);
+            refeicao.setOpcaoProteica("Opção " + i);
+            refeicao.setAcompanhamento1("Acompanhamento " + i);
+            refeicao.setAcompanhamento2("Acompanhamento B " + i);
+            refeicao.setGuarnicao("Guarnição " + i);
+            refeicao.setSaladaDoDia("Salada " + i);
+            refeicao.setSobremesa("Sobremesa " + i);
+            refeicao.setSuco("Suco " + i);
+            cardapio.add(refeicao);
+        }
+        semana.setCardapio(cardapio);
+        return semana;
     }
 
     private static RefeicaoRequestDTO item(Long id, String[] campos, Double calorias) {

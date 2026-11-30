@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Alert, Box, Snackbar } from "@mui/material";
 import NavbarPainel from "../NavbarPainel/NavbarPainel";
@@ -11,7 +11,7 @@ import {
     cardapioVazio, dataDeIsoLocal, dataIsoLocal, formatarIntervaloSemana,
     obterDiasUteisDaSemana, salvarCardapioDia,
 } from "../../services/gerenciamentoCardapioService";
-import { mapearSemanaParaDias, obterSemanaApi } from "../../services/cardapiosApiService";
+import { mapearSemanaParaDias, obterSemanaApi, sugerirRefeicaoDiaApi } from "../../services/cardapiosApiService";
 import styles from "./gerenciarCardapio.module.css";
 
 function criarEstadoInicial(dataSolicitada) {
@@ -37,7 +37,10 @@ export default function GerenciarCardapio({ dataSolicitada }) {
     const [error, setError] = useState("");
     const [modalAberto, setModalAberto] = useState(false);
     const [salvando, setSalvando] = useState(false);
+    const [sugerindo, setSugerindo] = useState(false);
+    const [idSugestaoAnterior, setIdSugestaoAnterior] = useState(null);
     const [feedback, setFeedback] = useState(false);
+    const sugestaoSequence = useRef(0);
 
     const diaSelecionado = dias.find(({ data }) => data === dataSelecionada) ?? dias[0];
     const intervalo = useMemo(() => formatarIntervaloSemana(dias), [dias]);
@@ -67,6 +70,7 @@ export default function GerenciarCardapio({ dataSolicitada }) {
                     : {};
                 setCardapiosSalvos(salvos);
                 setFormulario(salvos[estadoInicial.dataSelecionada] ?? cardapioVazio);
+                setIdSugestaoAnterior(salvos[estadoInicial.dataSelecionada]?.idRefeicao ?? null);
                 setError("");
             })
             .catch((erro) => {
@@ -79,11 +83,16 @@ export default function GerenciarCardapio({ dataSolicitada }) {
     }, [estadoInicial]);
 
     const selecionarDia = (data) => {
+        sugestaoSequence.current += 1;
+        setSugerindo(false);
         setDataSelecionada(data);
         setFormulario(cardapiosSalvos[data] ?? cardapioVazio);
+        setIdSugestaoAnterior(cardapiosSalvos[data]?.idRefeicao ?? null);
     };
 
     const navegarSemana = (direcao) => {
+        sugestaoSequence.current += 1;
+        setSugerindo(false);
         const indiceDia = dias.findIndex(({ data }) => data === dataSelecionada);
         const dataBase = dataDeIsoLocal(dias[0].data);
         dataBase.setDate(dataBase.getDate() + direcao * 7);
@@ -92,6 +101,7 @@ export default function GerenciarCardapio({ dataSolicitada }) {
         setDias(novosDias);
         setDataSelecionada(novaData);
         setFormulario(cardapioVazio);
+        setIdSugestaoAnterior(null);
         setLoading(true);
         setError("");
         carregarSemana(novosDias, novaData);
@@ -106,11 +116,32 @@ export default function GerenciarCardapio({ dataSolicitada }) {
             const salvos = Object.fromEntries(mapearSemanaParaDias(semana).map(({ dia, refeicao }) => [dia, refeicao ?? cardapioVazio]));
             setCardapiosSalvos(salvos);
             setFormulario(salvos[dataSelecionada] ?? cardapioVazio);
+            setIdSugestaoAnterior(salvos[dataSelecionada]?.idRefeicao ?? null);
             setFeedback(true);
         } catch (erro) {
             setError(erro?.message || "Não foi possível salvar o cardápio.");
         } finally {
             setSalvando(false);
+        }
+    };
+
+    const gerarSugestao = async () => {
+        const sequence = ++sugestaoSequence.current;
+        const dataDia = dataSelecionada;
+        const dataSemana = dias[0].data;
+        setSugerindo(true);
+        setError("");
+        try {
+            const sugestao = await sugerirRefeicaoDiaApi(dataSemana, dataDia, idSugestaoAnterior);
+            if (sequence !== sugestaoSequence.current) return;
+            setFormulario(sugestao);
+            setIdSugestaoAnterior(sugestao.idRefeicao);
+        } catch (erro) {
+            if (sequence === sugestaoSequence.current) {
+                setError(erro?.message || "Não foi possível gerar uma sugestão para este dia.");
+            }
+        } finally {
+            if (sequence === sugestaoSequence.current) setSugerindo(false);
         }
     };
 
@@ -126,6 +157,7 @@ export default function GerenciarCardapio({ dataSolicitada }) {
             sucoNatural: cardapio.sucoNatural,
             valorCalorico: cardapio.valorCalorico,
         });
+        setIdSugestaoAnterior(cardapio.idRefeicao ?? null);
     };
 
     return (
@@ -150,7 +182,9 @@ export default function GerenciarCardapio({ dataSolicitada }) {
                         onChange={(campo, valor) => setFormulario((atual) => ({ ...atual, [campo]: valor }))}
                         onSave={salvarCardapio}
                         onOpenHistory={() => setModalAberto(true)}
-                        saving={salvando || loading}
+                        onSuggest={gerarSugestao}
+                        suggesting={sugerindo}
+                        saving={salvando || loading || sugerindo}
                     />
                 </Box>
             </Box>

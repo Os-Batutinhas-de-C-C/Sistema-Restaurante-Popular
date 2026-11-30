@@ -3,17 +3,17 @@ import { apiRequest } from "../../src/services/apiClient";
 import {
     dataDeIsoLocal,
     dataIsoLocal,
+    gerarCardapioSemanaApi,
     mapearRefeicao,
     mapearSemanaParaDias,
     obterSegundaIso,
-    salvarCardapioSemanaApi,
     salvarMetricasDiaApi,
+    sugerirRefeicaoDiaApi,
     transformarHistorico,
 } from "../../src/services/cardapiosApiService";
 
 jest.mock("../../src/services/apiClient", () => ({
     ...jest.requireActual("../../src/services/apiClient"),
-    apiRequest: jest.fn(),
     apiRequest: jest.fn(),
     ApiError: class ApiError extends Error {
         constructor(message, options = {}) {
@@ -26,7 +26,6 @@ jest.mock("../../src/services/apiClient", () => ({
 const semana = {
     data: "2026-11-09",
     desperdicio: [1, 2, 3, 4, 5],
-    fichasVendidas: [11, 12, 13, 14, 15],
     fichasVendidas: [20, 21, 22, 23, 24],
     cardapio: [
         { idRefeicao: 1, proteina: "Frango", calorias: 500 },
@@ -70,45 +69,26 @@ describe("cardapiosApiService", () => {
         });
     });
 
-    it("cria uma semana com cinco referências históricas em uma única gravação", async () => {
-        const refeicoes = Array.from({ length: 5 }, (_, indice) => ({ idRefeicao: indice + 20 }));
-        const resposta = { ...semana, cardapio: refeicoes };
-        apiRequest
-            .mockResolvedValueOnce({ data: [] })
-            .mockResolvedValueOnce({ data: resposta });
-
-        await expect(salvarCardapioSemanaApi("2026-11-09", refeicoes)).resolves.toEqual(resposta);
-
-        expect(apiRequest).toHaveBeenCalledTimes(2);
-        expect(apiRequest).toHaveBeenNthCalledWith(2, "/semanas", expect.objectContaining({
-            method: "POST",
-            body: expect.objectContaining({
-                data: "2026-11-09",
-                cardapio: refeicoes,
-                desperdicio: [],
-                fichasVendidas: [],
-            }),
-        }));
+    it("solicita a geração semanal ao backend usando somente a segunda-feira", async () => {
+        apiRequest.mockResolvedValueOnce({ data: semana });
+        await expect(gerarCardapioSemanaApi("2026-11-09")).resolves.toEqual(semana);
+        expect(apiRequest).toHaveBeenCalledWith("/semanas/2026-11-09/gerar", { method: "POST" });
     });
 
-    it("atualiza a semana em uma gravação e preserva desperdício e fichas existentes", async () => {
-        const refeicoes = Array.from({ length: 5 }, (_, indice) => ({ idRefeicao: indice + 20 }));
-        const resposta = { ...semana, cardapio: refeicoes };
-        apiRequest
-            .mockResolvedValueOnce({ data: [semana] })
-            .mockResolvedValueOnce({ data: resposta });
+    it("solicita sugestão diária com ID anterior sem salvar a semana", async () => {
+        const dto = { idRefeicao: 42, proteina: "Peixe", calorias: 600 };
+        apiRequest.mockResolvedValueOnce({ data: dto });
+        await expect(sugerirRefeicaoDiaApi("2026-11-09", "2026-11-10", 41)).resolves.toMatchObject({
+            idRefeicao: 42,
+            pratoProteico: "Peixe",
+            valorCalorico: "600",
+        });
+        expect(apiRequest).toHaveBeenCalledWith("/semanas/2026-11-09/dias/2026-11-10/sugestao", {
+            method: "POST",
+            body: { idSugestaoAnterior: 41 },
+        });
+    });
 
-        await expect(salvarCardapioSemanaApi("2026-11-09", refeicoes)).resolves.toEqual(resposta);
-
-        expect(apiRequest).toHaveBeenCalledTimes(2);
-        expect(apiRequest).toHaveBeenNthCalledWith(2, "/semanas/2026-11-09", expect.objectContaining({
-            method: "PUT",
-            body: expect.objectContaining({
-                cardapio: refeicoes,
-                desperdicio: semana.desperdicio,
-                fichasVendidas: semana.fichasVendidas,
-            }),
-        }));
     it("salva as métricas do dia sem alterar as métricas dos outros dias", async () => {
         apiRequest
             .mockResolvedValueOnce({ data: [semana] })

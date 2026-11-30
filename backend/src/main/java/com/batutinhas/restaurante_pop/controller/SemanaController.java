@@ -3,6 +3,8 @@ package com.batutinhas.restaurante_pop.controller;
 import com.batutinhas.restaurante_pop.dto.SemanaCreateRequestDTO;
 import com.batutinhas.restaurante_pop.dto.SemanaResponseDTO;
 import com.batutinhas.restaurante_pop.dto.SemanaUpdateRequestDTO;
+import com.batutinhas.restaurante_pop.dto.RefeicaoResponseDTO;
+import com.batutinhas.restaurante_pop.dto.SugestaoDiaRequestDTO;
 import com.batutinhas.restaurante_pop.service.SemanaService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,6 +35,21 @@ public class SemanaController {
     @PostMapping
     public ResponseEntity<SemanaResponseDTO> createSemana(@RequestBody SemanaCreateRequestDTO request) {
         return ResponseEntity.ok(semanaService.create(request));
+    }
+
+    @PostMapping("/{data}/gerar")
+    public ResponseEntity<SemanaResponseDTO> gerarSemana(@PathVariable LocalDate data) {
+        return ResponseEntity.ok(semanaService.gerar(data));
+    }
+
+    @PostMapping("/{data}/dias/{dataDia}/sugestao")
+    public ResponseEntity<RefeicaoResponseDTO> sugerirRefeicao(
+            @PathVariable LocalDate data,
+            @PathVariable LocalDate dataDia,
+            @RequestBody(required = false) SugestaoDiaRequestDTO request
+    ) {
+        Long idAnterior = request == null ? null : request.idSugestaoAnterior();
+        return ResponseEntity.ok(semanaService.sugerir(data, dataDia, idAnterior));
     }
 
     @PutMapping("/{data}")

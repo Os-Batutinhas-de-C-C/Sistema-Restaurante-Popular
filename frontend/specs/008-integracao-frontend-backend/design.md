@@ -23,6 +23,7 @@ O cardápio semanal usa `Semana.data` como segunda-feira e cinco posições de r
 - Estoque exibe o status calculado pela API, não solicita status manual. Edição e exclusão usam PUT/DELETE.
 - Mensagens usam a rota pública anônima com assunto/texto e as rotas administrativas protegidas para lista/exclusão.
 - O cardápio público usa `GET /api/cardapios/publicos`. A área nutricionista usa `GET /api/semanas` e envia as cinco posições ao criar/atualizar uma semana, preservando os IDs de refeições já existentes.
+- A geração semanal chama `POST /api/semanas/{segunda-feira}/gerar` sem corpo e atualiza a lista com o `SemanaResponseDTO`; falta de opções retorna `409 NO_SUGGESTIONS`. A sugestão diária chama `POST /api/semanas/{segunda-feira}/dias/{data-do-dia}/sugestao` com `idSugestaoAnterior` opcional e recebe `RefeicaoResponseDTO`; ela só preenche o formulário, e o salvamento continua no fluxo semanal existente. Ambos exigem Nutricionista e reutilizam o schema atual, sem migração.
 - O dashboard nutricionista usa cardápio/desperdício de `/api/semanas` e fichas de `/api/fichas/hoje`. O registro diário de desperdício atualiza somente o índice do dia e preserva as fichas no servidor.
 
 ## Meu Perfil

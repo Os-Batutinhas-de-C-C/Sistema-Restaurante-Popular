@@ -6,13 +6,12 @@ import { Alert, Box, Button, Skeleton, Stack } from "@mui/material";
 import NavbarPainel from "../NavbarPainel/NavbarPainel";
 import useFichasDia from "../../services/useFichasDia";
 import { dataIsoFortaleza } from "../../services/fichasService";
-import { listarHistoricoCardapios, selecionarSugestoesSemana } from "../../services/gerenciamentoCardapioService";
 import {
     dataDeIsoLocal,
     dataIsoLocal,
+    gerarCardapioSemanaApi,
     mapearSemanaParaDias,
     obterSegundaIso,
-    salvarCardapioSemanaApi,
 } from "../../services/cardapiosApiService";
 import {
     filtrarCardapiosPorIntervalo,
@@ -134,17 +133,7 @@ export default function PainelNutricionistaCardapio() {
         setGerandoSemana(true);
         setFeedbackGeracao(null);
         try {
-            const historico = await listarHistoricoCardapios();
-            const sugestoes = selecionarSugestoesSemana(historico);
-            if (sequence !== generationSequence.current) return;
-            if (!sugestoes) {
-                setFeedbackGeracao({
-                    severity: "info",
-                    message: "O histórico não tem cinco combinações completas e distintas. Os cardápios salvos não foram alterados.",
-                });
-                return;
-            }
-            const semanaSalva = await salvarCardapioSemanaApi(dataSegundaSelecionada, sugestoes);
+            const semanaSalva = await gerarCardapioSemanaApi(dataSegundaSelecionada);
             if (sequence !== generationSequence.current) return;
             const diasSalvos = mapearSemanaParaDias(semanaSalva);
             const sexta = dataDeIsoLocal(dataSegundaSelecionada);

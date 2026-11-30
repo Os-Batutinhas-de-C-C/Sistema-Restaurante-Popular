@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { salvarCardapioDia } from "../../src/services/gerenciamentoCardapioService";
-import { obterSemanaApi } from "../../src/services/cardapiosApiService";
+import { obterSemanaApi, sugerirRefeicaoDiaApi } from "../../src/services/cardapiosApiService";
 import GerenciarCardapio from "../../src/components/painelNutricionistaGerenciarCardapio/GerenciarCardapio";
 
 jest.mock("next/navigation", () => ({ useRouter: () => ({ push: jest.fn() }) }));
@@ -16,6 +16,7 @@ jest.mock("../../src/components/painelNutricionistaGerenciarCardapio/NavegacaoDi
 jest.mock("../../src/services/cardapiosApiService", () => ({
     ...jest.requireActual("../../src/services/cardapiosApiService"),
     obterSemanaApi: jest.fn(),
+    sugerirRefeicaoDiaApi: jest.fn(),
 }));
 jest.mock("../../src/services/gerenciamentoCardapioService", () => ({
     ...jest.requireActual("../../src/services/gerenciamentoCardapioService"),
@@ -33,15 +34,24 @@ describe("GerenciarCardapio", () => {
     beforeEach(() => {
         jest.clearAllMocks();
         obterSemanaApi.mockResolvedValue(semanaVazia());
+        sugerirRefeicaoDiaApi.mockResolvedValue({ idRefeicao: 73, pratoProteico: "Peixe", valorCalorico: "600" });
         salvarCardapioDia.mockResolvedValue(semanaVazia());
     });
 
-    it("remove a geração diária e mantém edição e gravação manual", async () => {
+    it("preenche sugestão no formulário sem gravar automaticamente e mantém gravação manual", async () => {
         render(<GerenciarCardapio dataSolicitada="2026-11-09" />);
         const campo = await screen.findByRole("textbox", { name: "Prato Proteico" });
         expect(screen.getByTestId("dia-selecionado")).toHaveTextContent("2026-11-09");
-        expect(screen.queryByRole("button", { name: /gerar cardápio/i })).not.toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Gerar sugestão" })).toBeInTheDocument();
         expect(screen.getByRole("button", { name: "Copiar Do Histórico" })).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole("button", { name: "Gerar sugestão" }));
+        await waitFor(() => expect(sugerirRefeicaoDiaApi).toHaveBeenCalledWith("2026-11-09", "2026-11-09", null));
+        await waitFor(() => expect(screen.getByRole("textbox", { name: "Prato Proteico" })).toHaveValue("Peixe"));
+        expect(salvarCardapioDia).not.toHaveBeenCalled();
+
+        fireEvent.click(screen.getByRole("button", { name: "Gerar sugestão" }));
+        await waitFor(() => expect(sugerirRefeicaoDiaApi).toHaveBeenNthCalledWith(2, "2026-11-09", "2026-11-09", 73));
 
         fireEvent.change(campo, { target: { value: "Frango revisado" } });
         fireEvent.click(screen.getByRole("button", { name: "Salvar Cardápio" }));

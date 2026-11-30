@@ -2,6 +2,7 @@ package com.batutinhas.restaurante_pop.config;
 
 import com.batutinhas.restaurante_pop.dto.ApiErrorDTO;
 import com.batutinhas.restaurante_pop.exception.FichasException;
+import com.batutinhas.restaurante_pop.exception.CardapioSugestaoException;
 import com.batutinhas.restaurante_pop.exception.PerfilException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -13,6 +14,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class ApiExceptionHandler {
     @ExceptionHandler(FichasException.class)
     public ResponseEntity<ApiErrorDTO> handleFichas(FichasException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ApiErrorDTO(exception.getCode(), exception.getMessage()));
+    }
+
+    @ExceptionHandler(CardapioSugestaoException.class)
+    public ResponseEntity<ApiErrorDTO> handleCardapioSugestao(CardapioSugestaoException exception) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(new ApiErrorDTO(exception.getCode(), exception.getMessage()));
     }

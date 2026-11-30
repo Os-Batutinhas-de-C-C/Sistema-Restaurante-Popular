@@ -64,6 +64,8 @@ Os nomes abaixo identificam os tipos lógicos esperados; a implementação pode 
 | `GET /api/semanas` | Sem corpo | `200`, lista de `SemanaResponseDTO` | Papel `NUTRICIONISTA` |
 | `POST /api/semanas` | `SemanaCreateRequestDTO` | `200`, `SemanaResponseDTO` | Papel `NUTRICIONISTA` |
 | `PUT /api/semanas/{data}` | `data` como segunda-feira (`LocalDate`); corpo `SemanaUpdateRequestDTO` | `200`, `SemanaResponseDTO`; `404` se a semana não existir | Papel `NUTRICIONISTA` |
+| `POST /api/semanas/{segunda-feira}/gerar` | Sem corpo; data da rota deve ser segunda-feira | `200`, `SemanaResponseDTO`; `409` com `NO_SUGGESTIONS` se não houver cinco composições completas distintas | Papel `NUTRICIONISTA` |
+| `POST /api/semanas/{segunda-feira}/dias/{data-do-dia}/sugestao` | Corpo opcional `SugestaoDiaRequestDTO` (`idSugestaoAnterior` opcional); dia de segunda a sexta | `200`, `RefeicaoResponseDTO` sem persistir; `409` com `NO_SUGGESTIONS` se não houver opção | Papel `NUTRICIONISTA` |
 | `GET /api/cardapios/publicos` | Sem corpo | `200`, lista de datas e refeições; sem métricas administrativas | Público |
 | `GET /api/refeicoes` | Sem corpo | `200`, lista de `RefeicaoResponseDTO` | Papel `NUTRICIONISTA` |
 | `POST /api/refeicoes` | `RefeicaoCreateRequestDTO` | `200`, `RefeicaoResponseDTO` | Papel `NUTRICIONISTA` |
