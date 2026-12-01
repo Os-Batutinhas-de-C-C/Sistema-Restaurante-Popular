@@ -9,6 +9,18 @@ import {
 import styles from "./modalRefeicao.module.css";
 
 export default function ModalRefeicao({ refeicao, onClose }) {
+    const detalhes = refeicao ? [
+        ["Prato principal", refeicao.refeicao.pratoProteico],
+        ["Opção proteica", refeicao.refeicao.opcaoProteica],
+        ["Acompanhamento 1", refeicao.refeicao.acompanhamento1],
+        ["Acompanhamento 2", refeicao.refeicao.acompanhamento2],
+        ["Guarnição", refeicao.refeicao.guarnicao],
+        ["Salada", refeicao.refeicao.saladaDoDia],
+        ["Sobremesa", refeicao.refeicao.sobremesa],
+        ["Suco", refeicao.refeicao.sucoNatural],
+        ["Valor Calórico Estimado (kcal)", refeicao.refeicao.valorCalorico],
+    ].filter(([, valor]) => valor !== "" && valor != null) : [];
+
     return (
         <Dialog
             open={Boolean(refeicao)}
@@ -23,33 +35,11 @@ export default function ModalRefeicao({ refeicao, onClose }) {
                         {refeicao.nome} · {refeicao.data}
                     </DialogTitle>
                     <DialogContent dividers>
-                        <Typography className={styles.detail}>
-                            <strong>Prato principal:</strong> {refeicao.refeicao.pratoProteico}
-                        </Typography>
-                        <Typography className={styles.detail}>
-                            <strong>Opção proteica:</strong> {refeicao.refeicao.opcaoProteica}
-                        </Typography>
-                        <Typography className={styles.detail}>
-                            <strong>Acompanhamento 1:</strong> {refeicao.refeicao.acompanhamento1}
-                        </Typography>
-                        <Typography className={styles.detail}>
-                            <strong>Acompanhamento 2:</strong> {refeicao.refeicao.acompanhamento2}
-                        </Typography>
-                        <Typography className={styles.detail}>
-                            <strong>Guarnição:</strong> {refeicao.refeicao.guarnicao}
-                        </Typography>
-                        <Typography className={styles.detail}>
-                            <strong>Salada:</strong> {refeicao.refeicao.saladaDoDia}
-                        </Typography>
-                        <Typography className={styles.detail}>
-                            <strong>Sobremesa:</strong> {refeicao.refeicao.sobremesa}
-                        </Typography>
-                        <Typography className={styles.detail}>
-                            <strong>Suco:</strong> {refeicao.refeicao.suco}
-                        </Typography>
-                        <Typography className={styles.detail}>
-                            <strong>Valor Calórico Estimado (kcal):</strong> {refeicao.refeicao.valorCalorico}
-                        </Typography>
+                        {detalhes.map(([rotulo, valor]) => (
+                            <Typography className={styles.detail} key={rotulo}>
+                                <strong>{rotulo}:</strong> {valor}
+                            </Typography>
+                        ))}
                     </DialogContent>
                     <DialogActions>
                         <Button onClick={onClose}>Fechar</Button>

@@ -1,46 +1,50 @@
-    "use client";
+"use client";
 
-    import "./style.css";
-    import NewsCard from "./newsCard";
-    import OrientacaoItem from "./orientacaoItem";
-    import { ORIENTACOES } from "./orientacaoItem/orientacao";
-    import Cardapio from "./cardapio";
-    import Localizacao from "./localizacao";
-    import FichasHoje from "./FichasHoje";
-    import OficinasPortal from "../../oficinas/OficinasPortal";
+import "./style.css";
+import NewsCard from "./newsCard";
+import OrientacaoItem from "./orientacaoItem";
+import { ORIENTACOES } from "./orientacaoItem/orientacao";
+import Cardapio from "./cardapio";
+import Localizacao from "./localizacao";
+import FichasHoje from "./FichasHoje";
+import ImpactoRestaurante from "./ImpactoRestaurante";
+import OficinasPortal from "../../oficinas/OficinasPortal";
 
-    export default function Main() {
-        return (
+export default function Main() {
+    return (
         <div id="mainContainer">
             <section id="noticias" className="boxes">
-                <NewsCard/>
+                <NewsCard />
             </section>
-            <section className="boxes">
-                <div className="boxBorder" id="indicadores">
+            <section className="boxes indicatorSection" aria-label="Informações do Restaurante Popular">
+                <div id="indicadores">
                     <FichasHoje />
-                    <div id="atendimento" className="holders">
-                        <p className="tittle"> ATENDIMENTO </p>
-                        <p className="subText"> Horários de Refeições </p>
-                        <p className="mainText"> 11h00 <span className="mainSub"> às </span> 13h30 </p>
-                        <span className="paddingTextLight"> Início da entrega de fichas às <span className="paddingTextBlack"> 10h30 </span> na bilheteria central. </span> 
-                    </div>
-                    <div id="acesso" className="holders">
-                        <p className="tittle"> ACESSO POPULAR </p>
-                        <p className="subText"> Tarifa ao Cidadão </p>
-                        <p className="mainText"> R$3,00 <span className="paddingTextLight"> /refeição  </span> </p>
-                        <span className="paddingTextLight"> Para famílias cadastradas no <span className="paddingTextBlack"> CadÚnico </span> </span> 
-                    </div>
+                    <article id="funcionamento" className="holders info-card">
+                        <p className="tittle">FUNCIONAMENTO</p>
+                        <p className="subText">Horários de refeições</p>
+                        <p className="mainText">11h00 <span className="mainSub">às</span> 13h30</p>
+                        <p className="paddingTextLight">Entrega de fichas a partir das <span className="paddingTextBlack">10h30</span>.</p>
+                    </article>
+                    <article id="acesso" className="holders info-card">
+                        <p className="tittle">TARIFA E ACESSO</p>
+                        <p className="subText">Tarifa ao cidadão</p>
+                        <p className="mainText">R$ 2,00 <span className="paddingTextLight">/ refeição</span></p>
+                        <p className="paddingTextLight">Tarifa social para famílias cadastradas no <span className="paddingTextBlack">CadÚnico</span>.</p>
+                    </article>
+                    <ImpactoRestaurante />
                 </div>
             </section>
 
-            <section className="boxes" >
-                <div className="boxBorder" id="orientacao"> 
-                    <div id="tittleWarning"> 
-                        <span className="tag"><span className="dot" /> ORIENTAÇÕES AO CIDADÃO </span>
-                        <span className="paddingTextLight"> Toque para Expandir </span>
+            <section id="cardapio" className="boxes">
+                <Cardapio />
+            </section>
+            <section className="boxes">
+                <div className="boxBorder" id="orientacao">
+                    <div id="tittleWarning">
+                        <span className="tag"><span className="dot" /> ORIENTAÇÕES AO CIDADÃO</span>
+                        <span className="paddingTextLight">Toque para expandir</span>
                     </div>
                     <hr className="divider" />
-                    
                     {ORIENTACOES.map((item) => (
                         <OrientacaoItem
                             key={item.id}
@@ -54,15 +58,10 @@
                     ))}
                 </div>
             </section>
-
-            <section id="cardapio" className="boxes">
-                <Cardapio />
-            </section>
-
-            <section id="localizacao" className="boxes">
-                <Localizacao />   
-            </section>
             <OficinasPortal />
+            <section id="localizacao" className="boxes">
+                <Localizacao />
+            </section>
         </div>
-        );
-    }
+    );
+}

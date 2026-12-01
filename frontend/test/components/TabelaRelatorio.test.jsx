@@ -1,5 +1,5 @@
-import { describe, expect, it } from "@jest/globals";
-import { render, screen } from "@testing-library/react";
+import { describe, expect, it, jest } from "@jest/globals";
+import { fireEvent, render, screen } from "@testing-library/react";
 import TabelaRelatorio from "../../src/components/painel-nutricionista-relatorios/TabelaRelatorio";
 
 function dataIso(data) {
@@ -67,5 +67,29 @@ describe("TabelaRelatorio", () => {
             .toBeInTheDocument();
         expect(screen.getByRole("button", { name: "Editar dados de Hoje" }))
             .toBeInTheDocument();
+    });
+
+    it("apresenta registros como cards em viewport móvel, com fichas, desperdício e ação de edição", () => {
+        const onEditar = jest.fn();
+        const hoje = new Date();
+        const relatorio = {
+            id: "segunda",
+            data: dataIso(hoje),
+            dia: "Segunda-feira",
+            dataFormatada: hoje.toLocaleDateString("pt-BR"),
+            refeicao: "Frango assado, arroz e feijão",
+            fichas: 120,
+            desperdicioKg: 4.5,
+            editavel: true,
+        };
+
+        render(<TabelaRelatorio relatorios={[relatorio]} onEditar={onEditar} isMobile />);
+
+        expect(screen.getByRole("article")).toHaveTextContent("Segunda-feira");
+        expect(screen.getByText("Fichas").nextSibling).toHaveTextContent("120");
+        expect(screen.getByText("Desperdício").nextSibling).toHaveTextContent("4.5 kg");
+        expect(screen.queryByRole("table")).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole("button", { name: "Editar dados de Segunda-feira" }));
+        expect(onEditar).toHaveBeenCalledWith(relatorio);
     });
 });

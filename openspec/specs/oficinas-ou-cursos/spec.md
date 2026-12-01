@@ -50,30 +50,38 @@ O sistema SHALL interpretar data, horário de início e horário de fim em `Amer
 
 ### Requirement: Gerenciamento de Oficinas ou Cursos
 
-Qualquer Gestor autenticado SHALL poder cadastrar, editar, remover e consultar qualquer evento conforme seu estado. O sistema SHALL disponibilizar uma lista de gerenciamento e páginas de cadastro e edição. As rotas e operações administrativas SHALL exigir o papel Gestor.
+O sistema SHALL disponibilizar uma lista de gerenciamento e páginas de cadastro e edição. As rotas administrativas SHALL exigir o papel Gestor; a lista SHALL manter largura e espaçamentos responsivos para separar os dados do evento das ações.
 
 #### Scenario: Filtrar e ordenar a lista
-
 - **WHEN** o Gestor abre a lista
 - **THEN** a lista inclui eventos encerrados por padrão e ordena por data e horário de início em ordem crescente
 - **AND** permite filtrar por data, horário de início e horário de fim
 
 #### Scenario: Abrir a lista de inscritos
-
 - **WHEN** o Gestor solicita as inscrições de um evento salvo
 - **THEN** um diálogo mostra a lista com CPF, data de nascimento e e-mail completos de cada inscrito
 - **AND** o formulário permanece dedicado aos dados do evento
 
 #### Scenario: Remover um evento
-
 - **WHEN** o Gestor solicita a remoção de um evento
 - **THEN** o sistema pede confirmação
 - **AND** ao confirmar, remove definitivamente o evento e suas inscrições
 
 #### Scenario: Abrir o gerenciamento com outro papel
-
 - **WHEN** um visitante ou uma pessoa autenticada com outro papel acessa o gerenciamento ou suas operações administrativas
 - **THEN** o sistema exige autenticação de Gestor e protege os dados de inscritos e as operações de alteração
+
+#### Scenario: Acessar oficinas pelo menu do Gestor
+- **WHEN** o Gestor abre o menu de navegação
+- **THEN** o item aparece como “Oficinas”, com ícone de calendário visível, e abre o gerenciamento
+
+#### Scenario: Gerenciar evento em desktop
+- **WHEN** o Gestor consulta a lista de eventos em desktop
+- **THEN** as informações do evento e seus controles aparecem alinhados em áreas distintas, com espaçamento suficiente
+
+#### Scenario: Gerenciar evento em tela estreita
+- **WHEN** o Gestor consulta a lista de eventos em tela móvel
+- **THEN** os controles se reorganizam abaixo dos dados do evento, sem sobreposição ou rolagem horizontal
 
 ### Requirement: Capacidade e vagas restantes
 
@@ -96,19 +104,27 @@ A capacidade SHALL ser um inteiro positivo sem teto de negócio. As vagas restan
 
 ### Requirement: Programação pública de Oficinas ou Cursos
 
-O Portal do Cidadão SHALL mostrar a seção “Oficinas ou Cursos” no fim da página inicial. A listagem SHALL apresentar eventos que ainda não terminaram, em ordem crescente de data e início, com todos os campos públicos, capacidade total e vagas restantes. Salvar um evento SHALL publicar a programação imediatamente.
+O Portal do Cidadão SHALL mostrar Oficinas ou Cursos em uma seção da página inicial, integrada à navegação pública e responsiva. A listagem mantém os eventos não encerrados em ordem cronológica, com os campos e vagas definidos no contrato.
 
 #### Scenario: Consultar a programação sem login
-
 - **WHEN** um visitante abre o Portal do Cidadão
 - **THEN** a seção mostra os eventos programados e em andamento, com os nove campos e os dois totais de vagas
 - **AND** os dados dos inscritos ficam disponíveis somente pelo gerenciamento do Gestor
 
 #### Scenario: Acompanhar início e fim
-
 - **WHEN** um evento atinge o início
 - **THEN** a listagem mantém o evento com indicação de inscrições encerradas
 - **AND** quando o evento atinge o fim, ele sai da listagem pública
+
+#### Scenario: Acessar oficinas pelo cabeçalho público
+- **WHEN** a pessoa seleciona “Oficinas” na navegação do Portal do Cidadão
+- **THEN** a página desloca a visualização até a seção de programação de oficinas
+- **AND** mantém o cabeçalho público compartilhado do site, sem duplicá-lo dentro da seção
+
+#### Scenario: Exibir programação em telas diferentes
+- **WHEN** a pessoa consulta a programação em tela móvel ou desktop
+- **THEN** títulos, dados do evento e ações ficam agrupados em cartões legíveis e responsivos
+- **AND** a superfície pública usa fundo branco, cabeçalho com marcador circular azul e uma divisória entre programação e inscrições
 
 ### Requirement: Inscrição de visitante
 
@@ -175,3 +191,82 @@ O sistema SHALL manter as inscrições ao editar a data ou o horário de um even
 
 - **WHEN** as inscrições conflitantes mudam entre o aviso e a confirmação
 - **THEN** o sistema solicita uma nova confirmação para a lista atual antes de gravar
+
+### Requirement: Acesso e dados da lista de frequência
+
+O Gestor SHALL abrir a lista de frequência de um evento pela tela de gerenciamento e pelo diálogo de inscritos. A lista SHALL apresentar todos os inscritos em ordem de inscrição, com CPF no formato `000.000.000-00`, data de nascimento no formato `dd/MM/yyyy` e e-mail, exibindo “Não informado” se não houver e-mail. Somente o papel Gestor SHALL acessar a frequência.
+
+#### Scenario: Abrir a frequência pelos dois acessos
+- **WHEN** o Gestor aciona “Lista de frequência” na linha do evento ou no diálogo de inscritos
+- **THEN** o sistema abre a frequência vinculada ao evento selecionado e carrega seus inscritos
+
+#### Scenario: Formatar e ordenar os inscritos
+- **WHEN** o Gestor consulta a lista de frequência
+- **THEN** os inscritos aparecem da inscrição mais antiga à mais recente, com CPF em `000.000.000-00` e nascimento em `dd/MM/yyyy`
+
+#### Scenario: Evento sem inscritos
+- **WHEN** o Gestor abre a frequência de um evento sem inscritos
+- **THEN** o sistema exibe o estado vazio e mantém os botões de salvar e exportar desabilitados
+
+#### Scenario: Restringir acesso
+- **WHEN** uma pessoa sem sessão válida de Gestor tenta abrir a frequência ou consultar seus dados
+- **THEN** a página ou API bloqueia o acesso conforme as regras de autenticação e autorização do módulo
+
+### Requirement: Marcação e persistência da frequência
+
+Cada inscrição SHALL ter frequência Presente ou Ausente, iniciando como Ausente. O Gestor SHALL poder editar e salvar a frequência a partir do início do evento, inclusive após seu encerramento; antes do início, a edição e o salvamento SHALL ficar bloqueados.
+
+#### Scenario: Estado inicial e resumo
+- **WHEN** o Gestor abre a lista de frequência
+- **THEN** inscrições sem marcação anterior aparecem como Ausente, com a caixa de Presente desmarcada
+- **AND** o resumo calcula automaticamente inscritos, presentes e ausentes
+
+#### Scenario: Salvar frequência no horário permitido
+- **WHEN** o Gestor salva alterações no horário de início ou depois dele
+- **THEN** o sistema persiste os estados dos inscritos do evento no banco e mantém o resumo atualizado
+
+#### Scenario: Corrigir frequência após o encerramento
+- **WHEN** o Gestor altera e salva a frequência de um evento encerrado
+- **THEN** o sistema persiste a correção e a disponibiliza nas consultas e exportações seguintes
+
+#### Scenario: Bloquear edição antes do início
+- **WHEN** o horário atual em `America/Fortaleza` é anterior ao início do evento
+- **THEN** o sistema permite consultar os inscritos, mas bloqueia alteração e salvamento da frequência
+
+### Requirement: Busca e ações em lote da frequência
+
+O Gestor SHALL poder filtrar visualmente inscritos por CPF, com ou sem formatação, ou por e-mail, e marcar ou desmarcar todos os inscritos do evento em lote. A busca SHALL afetar somente a visualização; as ações em lote SHALL sempre abranger todos os inscritos.
+
+#### Scenario: Buscar por CPF ou e-mail
+- **WHEN** o Gestor informa um CPF formatado ou não, ou um e-mail no campo de busca
+- **THEN** a lista exibe os inscritos correspondentes sem alterar a frequência dos demais
+
+#### Scenario: Marcar ou desmarcar todos com busca ativa
+- **WHEN** o Gestor aciona “Marcar todos” ou “Desmarcar todos” enquanto há uma busca ativa
+- **THEN** o sistema aplica Presente ou Ausente a todos os inscritos do evento, inclusive os que não aparecem no resultado filtrado
+
+### Requirement: Exportação da lista de frequência em PDF
+
+O Gestor SHALL poder baixar em PDF a frequência consolidada de uma oficina ou curso. O documento SHALL incluir os dados completos do evento, todos os inscritos e seus estados salvos, o resumo quantitativo e nenhum campo de assinatura.
+
+#### Scenario: Exportar a lista completa com busca ativa
+- **WHEN** o Gestor exporta a lista enquanto há uma busca ativa
+- **THEN** o PDF inclui todos os inscritos, sem aplicar o filtro visual
+
+#### Scenario: Conteúdo do PDF
+- **WHEN** o Gestor baixa a frequência consolidada
+- **THEN** o PDF inclui título, tipo, data, horários, local e instrutor do evento
+- **AND** apresenta todos os inscritos em ordem de inscrição, com CPF em `000.000.000-00`, nascimento em `dd/MM/yyyy`, e-mail ou “Não informado” e status de cada inscrito
+- **AND** apresenta totais de inscritos, presentes e ausentes, sem campo de assinatura
+
+#### Scenario: Evento sem inscritos
+- **WHEN** o Gestor abre a frequência de um evento sem inscritos
+- **THEN** o sistema exibe o estado vazio e mantém a exportação em PDF desabilitada
+
+### Requirement: Uso de componentes MUI nas telas de oficinas
+
+As telas SHALL usar propriedades suportadas pelos componentes MUI. Propriedades CSS de flexbox, como `justifyContent` e `alignItems`, SHALL ser passadas por `sx` quando usadas em `Stack`, sem vazarem como atributos DOM.
+
+#### Scenario: Renderização das telas sem avisos de propriedade
+- **WHEN** o Painel Gestor, a programação pública ou o gerenciamento de eventos é renderizado
+- **THEN** propriedades de layout MUI não são encaminhadas ao DOM como atributos desconhecidos

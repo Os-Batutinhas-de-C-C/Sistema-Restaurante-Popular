@@ -57,6 +57,22 @@ public class FichasTransacaoService {
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public Optional<FichasDiaResponseDTO> atualizar(LocalDate data, int entregues) {
+        entityManager.clear();
+        return semanaRepository.findByDataForUpdate(segundaFeira(data)).map(semana -> {
+            int indice = posicao(data);
+            List<Integer> fichas = semana.getFichasVendidas();
+            if (fichas == null) {
+                fichas = new ArrayList<>();
+                semana.setFichasVendidas(fichas);
+            }
+            while (fichas.size() <= indice) fichas.add(0);
+            fichas.set(indice, entregues);
+            return resposta(data, entregues);
+        });
+    }
+
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void criarSemanaVazia(LocalDate segundaFeira) {
         Semana semana = new Semana();
         semana.setData(segundaFeira);

@@ -307,7 +307,8 @@ class SemanaServiceTest {
         assertEquals(Arrays.asList(null, null,
                 new RefeicaoResponseDTO(0, "Frango", "Farofa", "Arroz", "Feijão", "Caju", "Fruta", "Ovo", 650, "Alface"),
                 null, null), resposta.cardapio());
-        verifyNoInteractions(refeicoes);
+        verify(refeicoes).findByComposicao("Frango", "Farofa", "Arroz", "Feijão", "Caju", "Fruta", "Ovo", "Alface");
+        verifyNoMoreInteractions(refeicoes);
     }
 
     @Test

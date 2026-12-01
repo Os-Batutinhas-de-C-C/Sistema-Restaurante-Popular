@@ -1,5 +1,10 @@
 # Change log — Testes unitários e sistêmicos do frontend
 
+## 01/12/2026 — Critérios atuais dos indicadores
+
+- Atualizado o critério de teste do resumo da Nutricionista para exigir entregues/capacidade e barra, sem texto percentual.
+- Incluído o critério do card público: destacar fichas restantes, capacidade total e barra proporcional à disponibilidade.
+
 ## 09/11/2026 — Etapa 1: Jest
 
 - Branch de trabalho renomeada para `testes-bugfix-frontend`.

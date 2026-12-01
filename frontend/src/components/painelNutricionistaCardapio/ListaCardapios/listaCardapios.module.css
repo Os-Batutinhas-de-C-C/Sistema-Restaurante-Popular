@@ -64,6 +64,10 @@
     white-space: nowrap;
 }
 
+.summaryMobile {
+    display: none;
+}
+
 .pending {
     font-weight: 400 !important;
 }
@@ -73,8 +77,8 @@
 }
 
 .actionButton {
-    width: 44px;
-    height: 44px;
+    width: var(--rp-action-icon-target-size);
+    height: var(--rp-action-icon-target-size);
     color: #fff !important;
     background: #1976d2 !important;
     box-shadow: 0 1px 3px #0002;
@@ -103,6 +107,14 @@
         grid-column: 1 / -1;
         grid-row: 2;
         white-space: normal;
+    }
+
+    .summaryDesktop {
+        display: none;
+    }
+
+    .summaryMobile {
+        display: inline;
     }
 
     .actions {

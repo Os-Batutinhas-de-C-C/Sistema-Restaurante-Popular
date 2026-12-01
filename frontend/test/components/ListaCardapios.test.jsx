@@ -52,4 +52,30 @@ describe("ListaCardapios", () => {
         fireEvent.click(screen.getByRole("button", { name: /gerar cardápio da semana selecionada/i }));
         expect(onGenerate).toHaveBeenCalledTimes(1);
     });
+
+    it("resume até quatro itens na prévia móvel e adiciona reticências quando há mais", () => {
+        const refeicao = {
+            resumo: "Frango, Arroz, Feijão, Salada, Suco",
+            resumoItens: ["Frango", "Arroz", "Feijão", "Salada", "Suco"],
+        };
+        const refeicaoCurta = { resumo: "Peixe, Cuscuz", resumoItens: ["Peixe", "Cuscuz"] };
+        render(
+            <ListaCardapios
+                cardapios={[
+                    { nome: "Segunda-feira", dia: "2026-11-09", data: "09/11/2026", refeicao },
+                    { nome: "Terça-feira", dia: "2026-11-10", data: "10/11/2026", refeicao: refeicaoCurta },
+                ]}
+                intervaloSelecionado={{ from: new Date(2026, 10, 9), to: new Date(2026, 10, 15) }}
+                onSelectRange={() => {}}
+                onPreviousRange={() => {}}
+                onNextRange={() => {}}
+                onEdit={() => {}}
+                onView={() => {}}
+            />,
+        );
+
+        expect(screen.getByText("Frango, Arroz, Feijão, Salada, …")).toBeInTheDocument();
+        expect(screen.getByText(refeicao.resumo)).toBeInTheDocument();
+        expect(screen.getAllByText("Peixe, Cuscuz")).toHaveLength(2);
+    });
 });

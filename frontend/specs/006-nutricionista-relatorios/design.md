@@ -53,8 +53,15 @@ que exibem os gráficos de fichas e desperdício e o detalhamento diário.
 - O botão Exportar oferece CSV e PDF sem alterar a hierarquia visual principal.
 - Os controles de edição possuem rótulos acessíveis; o diálogo identifica seu
   título e exibe mensagens de validação.
-- Em telas estreitas, filtros e campos do diálogo empilham; a tabela mantém
-  rolagem horizontal dentro do próprio cartão.
+- Em telas estreitas, filtros e campos do diálogo empilham. A tabela de
+  detalhamento vira cards por dia, como a lista mobile de Notícias, abaixo do
+  breakpoint `md` (900 px). Cada card mantém refeição, fichas, desperdício e
+  botão de edição com área de toque mínima de 44 px.
+- Em telas largas, o detalhamento permanece em tabela MUI com cabeçalho
+  destacado e linhas com realce ao passar o ponteiro.
+- O botão de edição dos relatórios e os botões de editar/visualizar do Cardápio
+  compartilham alvo clicável de 44 px e ícone de 24 px, definidos pelos tokens
+  globais de ação.
 
 ## Decisões de implementação
 
