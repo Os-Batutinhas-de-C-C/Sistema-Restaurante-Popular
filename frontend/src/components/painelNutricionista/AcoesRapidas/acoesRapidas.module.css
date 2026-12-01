@@ -59,6 +59,7 @@
     height: 18px !important;
     display: block !important;
     flex-shrink: 0;
+    color: white !important;
 }
 
 @media (max-width: 599px) {

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { clearAuthSession } from "./authSession";
-import { adicionarFichaHoje, consultarFichasHoje } from "./fichasService";
+import { adicionarFichaHoje, atualizarTotalFichasHoje, consultarFichasHoje, diaUtilFichas } from "./fichasService";
 
 const ATUALIZACAO_MS = 5000;
 const FICHAS_ALTERADAS = "fichas-dia-change";
@@ -12,6 +12,7 @@ export default function useFichasDia() {
     const router = useRouter();
     const [estado, setEstado] = useState({ dados: null, loading: true, error: "", atualizadoEm: null, dataReferencia: null });
     const [adicionando, setAdicionando] = useState(false);
+    const [atualizandoTotal, setAtualizandoTotal] = useState(false);
     const [erroRegistro, setErroRegistro] = useState(null);
     const [sucesso, setSucesso] = useState("");
     const ativo = useRef(false);
@@ -125,11 +126,57 @@ export default function useFichasDia() {
         }
     }, [aplicarDados, consultar, router]);
 
+    const atualizarTotal = useCallback(async (entregues) => {
+        const referencia = dadosAtuais.current;
+        if (!ativo.current || registrando.current || !referencia || !Number.isSafeInteger(entregues)
+            || entregues < 0 || entregues > referencia.capacidade || !diaUtilFichas(referencia.data)) return false;
+        registrando.current = true;
+        sequencia.current += 1;
+        leitura.current?.abort();
+        setAtualizandoTotal(true);
+        setErroRegistro(null);
+        setSucesso("");
+        const controller = new AbortController();
+        escrita.current = controller;
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        try {
+            const dados = await atualizarTotalFichasHoje({ entregues, capacidade: referencia.capacidade, signal: controller.signal });
+            if (!ativo.current) return false;
+            aplicarDados(dados);
+            setSucesso("Total de fichas atualizado com sucesso.");
+            window.dispatchEvent(new Event(FICHAS_ALTERADAS));
+            return true;
+        } catch (error) {
+            if (!ativo.current) return false;
+            if (error.status === 401) {
+                clearAuthSession();
+                router.replace("/login?motivo=sessao-expirada");
+                return false;
+            }
+            setErroRegistro({
+                data: referencia.data,
+                message: error.code === "NETWORK_ERROR" || error.code === "INVALID_RESPONSE"
+                    ? "Não foi possível confirmar a atualização. Confira a contagem atual antes de tentar novamente."
+                    : error.message || "Não foi possível atualizar o total de fichas.",
+            });
+            dadosAtuais.current = null;
+            await consultar(true);
+            return false;
+        } finally {
+            clearTimeout(timeout);
+            if (escrita.current === controller) escrita.current = null;
+            registrando.current = false;
+            if (ativo.current) setAtualizandoTotal(false);
+        }
+    }, [aplicarDados, consultar, router]);
+
     return {
         ...estado,
         adicionando,
+        atualizandoTotal,
         recarregar,
         adicionar,
+        atualizarTotal,
         erroRegistro: !estado.dados || erroRegistro?.data === estado.dados.data ? erroRegistro?.message ?? "" : "",
         sucesso,
         limparSucesso: () => setSucesso(""),

@@ -1,6 +1,6 @@
 import { Alert, Box, Button, CircularProgress, Stack, Typography } from "@mui/material";
 import NavbarPainel from "../../NavbarPainel/NavbarPainel";
-import AcoesRapidas from "../AcoesRapidas/AcoesRapidas";
+import ControleRestaurante from "../ControleRestaurante/ControleRestaurante";
 import CardapioHoje from "../CardapioHoje/CardapioHoje";
 import ResumoMetricas from "../ResumoMetricas/ResumoMetricas";
 import styles from "./dashboardNutricionista.module.css";
@@ -15,6 +15,17 @@ export default function DashboardNutricionista({
     dadosDashboard,
     onWasteClick,
     onRefresh,
+    statusRestaurante,
+    statusRestauranteLoading,
+    statusRestauranteError,
+    onStatusChange,
+    impactoRestaurante,
+    impactoInput,
+    impactoLoading,
+    impactoError,
+    impactoSuccess,
+    onImpactoInput,
+    onImpactoSave,
     error,
     loading,
 }) {
@@ -63,8 +74,20 @@ export default function DashboardNutricionista({
                         </Alert>
                     )}
                     {loading && <CircularProgress size={24} aria-label="Carregando dados do painel" />}
-                    <AcoesRapidas onWasteClick={onWasteClick} />
-                    <ResumoMetricas dadosDashboard={dadosDashboard} />
+                    <ResumoMetricas dadosDashboard={dadosDashboard} onEditWaste={onWasteClick} />
+                    <ControleRestaurante
+                        status={statusRestaurante}
+                        statusLoading={statusRestauranteLoading}
+                        statusError={statusRestauranteError}
+                        onStatusChange={onStatusChange}
+                        impacto={impactoRestaurante}
+                        impactoInput={impactoInput}
+                        impactoLoading={impactoLoading}
+                        impactoError={impactoError}
+                        impactoSuccess={impactoSuccess}
+                        onImpactoInput={onImpactoInput}
+                        onImpactoSave={onImpactoSave}
+                    />
                     <CardapioHoje dadosDashboard={dadosDashboard} />
                 </Stack>
             </Box>

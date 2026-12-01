@@ -67,7 +67,67 @@
 }
 
 .mobileReports {
-    display: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobileReport {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--rp-border);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.mobileReportHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mobileReport .editButton {
+    flex: 0 0 var(--rp-action-icon-target-size);
+    width: var(--rp-action-icon-target-size);
+    height: var(--rp-action-icon-target-size);
+}
+
+.mobileReport .meal {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.8125rem !important;
+    line-height: 1.4 !important;
+}
+
+.mobileMetrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #edf0f2;
+}
+
+.mobileMetricLabel {
+    color: #475569;
+    font-size: 0.6875rem !important;
+    font-weight: 600 !important;
+}
+
+.mobileMetricValue {
+    margin-top: 2px !important;
+    color: #1e293b;
+    font-size: 0.9375rem !important;
+    font-weight: 700 !important;
+    overflow-wrap: anywhere;
+}
+
+.mobileEmptyState {
+    padding: 18px 8px;
+    color: #475569;
+    text-align: center;
 }
 
 .table {
@@ -95,6 +155,14 @@
 
 .table :global(.MuiTableCell-root:nth-child(5)) {
     width: 14%;
+}
+
+.tableHeader {
+    background-color: #f8fafc;
+}
+
+.table :global(.MuiTableRow-root:last-child .MuiTableCell-root) {
+    border-bottom: 0;
 }
 
 .blankHeading {
@@ -147,9 +215,9 @@
 }
 
 .editButton {
-    width: 28px;
-    height: 28px;
-    padding: 4px !important;
+    width: var(--rp-action-icon-target-size);
+    height: var(--rp-action-icon-target-size);
+    padding: 10px !important;
     color: #fff !important;
     background-color: #1976d2 !important;
 }
@@ -212,39 +280,6 @@
         padding: 12px;
     }
 
-    .mobileReports {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .tableContainer {
-        display: none;
-    }
-
-    .mobileReport {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        padding: 12px;
-        border: 1px solid var(--rp-border);
-        border-radius: 10px;
-        background: #fff;
-    }
-
-    .mobileReportHeader {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-    }
-
-    .editButton {
-        flex: 0 0 44px;
-        width: 44px;
-        height: 44px;
-    }
-
     .meal {
         white-space: normal;
         overflow-wrap: anywhere;
@@ -252,31 +287,4 @@
         line-height: 1.4 !important;
     }
 
-    .mobileMetrics {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        padding-top: 10px;
-        border-top: 1px solid #edf0f2;
-    }
-
-    .mobileMetricLabel {
-        color: #475569;
-        font-size: 0.6875rem !important;
-        font-weight: 600 !important;
-    }
-
-    .mobileMetricValue {
-        margin-top: 2px !important;
-        color: #1e293b;
-        font-size: 0.9375rem !important;
-        font-weight: 700 !important;
-        overflow-wrap: anywhere;
-    }
-
-    .mobileEmptyState {
-        padding: 18px 8px;
-        color: #475569;
-        text-align: center;
-    }
 }

@@ -9,6 +9,11 @@
 - **RF004:** A nutricionista pode exportar os dados filtrados em CSV ou PDF.
 - **RF005:** Os dados do relatório incluem fichas, desperdício, sobras e
   satisfação; o serviço calcula médias e totais para os indicadores.
+- **RF006:** O detalhamento diário usa tabela em telas largas e cards por dia
+  em telas móveis e intermediárias, seguindo o comportamento responsivo da tela
+  de Notícias. Cada item mantém refeição, fichas, desperdício e ação de edição.
+- **RF007:** O botão de edição dos relatórios usa o mesmo alvo de 44 px e ícone
+  de 24 px dos botões de ação da lista de Cardápios.
 
 ## Requisitos de interface
 

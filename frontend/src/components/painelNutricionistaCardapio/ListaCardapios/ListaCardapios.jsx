@@ -38,7 +38,15 @@ export default function ListaCardapios({
                             <Typography className={styles.dayDate}>{cardapio.data}</Typography>
                         </Box>
                         <Typography className={`${styles.summary} ${!cardapio.refeicao ? styles.pending : ""}`}>
-                            {cardapio.refeicao?.resumo ?? "Pendente"}
+                            <span className={styles.summaryDesktop}>
+                                {cardapio.refeicao?.resumo ?? "Pendente"}
+                            </span>
+                            <span className={styles.summaryMobile}>
+                                {cardapio.refeicao ? (() => {
+                                    const itens = cardapio.refeicao.resumoItens ?? cardapio.refeicao.resumo?.split(", ") ?? [];
+                                    return `${itens.slice(0, 4).join(", ")}${itens.length > 4 ? ", …" : ""}`;
+                                })() : "Pendente"}
+                            </span>
                         </Typography>
                         <Stack direction="row" className={styles.actions}>
                             <IconButton
@@ -46,14 +54,14 @@ export default function ListaCardapios({
                                 aria-label={`Editar cardápio de ${cardapio.nome}`}
                                 onClick={() => onEdit(cardapio.dia)}
                             >
-                                <EditOutlinedIcon />
+                                <EditOutlinedIcon sx={{ fontSize: "var(--rp-action-icon-glyph-size)" }} />
                             </IconButton>
                             <IconButton
                                 className={styles.actionButton}
                                 aria-label={`Visualizar cardápio de ${cardapio.nome}`}
                                 onClick={() => cardapio.refeicao && onView(cardapio)}
                             >
-                                <VisibilityOutlinedIcon />
+                                <VisibilityOutlinedIcon sx={{ fontSize: "var(--rp-action-icon-glyph-size)" }} />
                             </IconButton>
                         </Stack>
                     </Box>

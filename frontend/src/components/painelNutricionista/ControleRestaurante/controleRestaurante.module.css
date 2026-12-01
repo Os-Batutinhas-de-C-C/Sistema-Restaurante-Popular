@@ -1,0 +1,85 @@
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%) !important;
+}
+
+.content {
+    padding: 20px !important;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+}
+
+.statusSection,
+.impactSection {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.impactSection {
+    padding-left: 24px;
+    border-left: 1px solid #e2e8f0;
+}
+
+.sectionTitle {
+    color: #0f172a;
+    font-size: 0.75rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.6px !important;
+    line-height: 1rem !important;
+}
+
+.statusValue {
+    color: #334155;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    line-height: 1.9rem !important;
+}
+
+.secondaryText {
+    color: #475569;
+    font-size: 0.875rem !important;
+}
+
+.statusButton {
+    min-height: 44px;
+    margin-top: 2px;
+}
+
+.impactSection > :global(.MuiTextField-root) {
+    background-color: #fff;
+}
+
+.impactSection > :global(.MuiButton-root) {
+    min-height: 40px;
+}
+
+.alert {
+    width: 100%;
+}
+
+@media (max-width: 599px) {
+    .content {
+        padding: 16px !important;
+    }
+
+    .columns {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .impactSection {
+        padding-left: 0;
+        padding-top: 18px;
+        border-left: 0;
+        border-top: 1px solid #e2e8f0;
+    }
+}

@@ -17,4 +17,4 @@
 ## 3. Verificação
 
 - [x] 3.1 Executar lint e verificar o diff por erros de whitespace.
-- [ ] 3.2 Revisar visualmente as telas em desktop e viewport móvel de 360 px e confirmar no navegador que os avisos React/Next foram removidos.
+- [x] 3.2 Revisar visualmente as telas em desktop e viewport móvel de 360 px e confirmar no navegador que os avisos React/Next foram removidos.

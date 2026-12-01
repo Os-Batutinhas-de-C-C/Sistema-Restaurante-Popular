@@ -14,10 +14,10 @@
 - [x] 2.3 Exibir CPF como `000.000.000-00`, nascimento como `dd/MM/yyyy` e e-mail com fallback “Não informado”; preservar ordem de inscrição, implementar checkbox Presente com padrão desmarcado e resumo de totais; verificar formatação, ordenação, lista vazia com salvar desabilitado, estados inicial/salvo e atualização das contagens.
 - [x] 2.4 Implementar busca por CPF com ou sem máscara e por e-mail, além de marcar/desmarcar todos sobre a lista completa; verificar que a busca filtra somente a visualização e que o lote continua incluindo inscritos ocultos.
 - [x] 2.5 Implementar botão explícito “Salvar frequência”, estados de edição/salvamento/erro e bloqueio de edição antes do início; verificar salvamento em lote, manutenção das alterações locais após falha e edição após encerramento.
-- [ ] 2.6 Verificar responsividade da lista e controles em viewport móvel a partir de 360 px e navegação acessível por teclado.
+- [x] 2.6 Verificar responsividade da lista e controles em viewport móvel a partir de 360 px e navegação acessível por teclado.
 
 ## 3. Exportação e integração
 
 - [x] 3.1 Adicionar jsPDF e AutoTable e gerar o PDF no navegador com cabeçalho do evento, todos os participantes em ordem de inscrição, status e totais; verificar CPF `000.000.000-00`, nascimento `dd/MM/yyyy`, acentos, e-mail ausente, evento sem inscritos com exportação desabilitada, lista longa, paginação e ausência de campo de assinatura.
 - [x] 3.2 Bloquear exportação quando houver alterações não salvas e solicitar salvamento; verificar que a exportação não usa os filtros visuais nem inclui alterações pendentes.
-- [ ] 3.3 Percorrer o fluxo Gestor da lista/modal até salvar e baixar o PDF de um evento, verificando os dados no PDF contra a resposta persistida pela API.
+- [x] 3.3 Percorrer o fluxo Gestor da lista/modal até salvar e baixar o PDF de um evento, verificando os dados no PDF contra a resposta persistida pela API.

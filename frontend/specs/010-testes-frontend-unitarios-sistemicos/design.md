@@ -10,7 +10,7 @@
 
 ## Estratégia de teste
 
-Os serviços são testados com entradas determinísticas e sem rede. Os componentes são renderizados com `@testing-library/react`, verificando o texto visível, papéis acessíveis e atributos relevantes, evitando acoplamento a detalhes internos de implementação.
+Os serviços são testados com entradas determinísticas e sem rede. Os componentes são renderizados com `@testing-library/react`, verificando o texto visível, papéis acessíveis e atributos relevantes, evitando acoplamento a detalhes internos de implementação. No card público, verificar o total restante, capacidade e barra proporcional; nos painéis operacionais, verificar entregues/capacidade. Nenhum indicador exige ou exibe texto percentual.
 
 ## Relatório
 

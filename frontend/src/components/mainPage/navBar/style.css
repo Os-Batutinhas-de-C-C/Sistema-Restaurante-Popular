@@ -145,6 +145,12 @@ section, div[id] {
     background-color: #DC2626;
 }
 
+#status.statusIndisponivel {
+    background-color: #F1F5F9;
+    color: #475569;
+    border-color: #CBD5E1;
+}
+
 #entrar {
 	background-color: #EF6C00;
 	color: white;

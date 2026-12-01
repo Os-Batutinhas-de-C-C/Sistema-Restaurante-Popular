@@ -13,7 +13,7 @@ const TEL_URL = `/painelCliente`;
 
 export default function Localizacao() {
     return (
-        <section className="loc">
+        <div className="loc">
             <div className="locCard">
                 <div className="locHeader">
                     <span className="locTitulo"><span className="locDot" /> LOCALIZAÇÃO & ATENDIMENTO</span>
@@ -52,6 +52,6 @@ export default function Localizacao() {
                     Secretaria Municipal de Desenvolvimento Social • Prefeitura de Quixadá
                 </p>
             </div>
-        </section>
+        </div>
     );
 }
