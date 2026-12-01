@@ -84,6 +84,7 @@ class JwtSecurityIntegrationTests {
         HttpResponse<String> missing = request("GET", "/api/semanas", null, null);
         assertEquals(401, missing.statusCode());
         assertTrue(missing.headers().firstValue("Content-Type").orElse("").contains("application/json"));
+        assertEquals(401, request("POST", "/api/semanas/2026-11-23/gerar", null, null).statusCode());
 
         HttpResponse<String> malformed = request("GET", "/api/semanas", "not-a-jwt", null);
         assertEquals(401, malformed.statusCode());
@@ -105,6 +106,7 @@ class JwtSecurityIntegrationTests {
         HttpResponse<String> denied = request("GET", "/api/semanas", caixaToken, null);
         assertEquals(403, denied.statusCode());
         assertTrue(denied.body().contains("FORBIDDEN"));
+        assertEquals(403, request("POST", "/api/semanas/2026-11-23/gerar", caixaToken, null).statusCode());
 
         assertEquals(200, request("GET", "/api/mensagens", nutriToken, null).statusCode());
         assertEquals(200, request("GET", "/api/mensagens", caixaToken, null).statusCode());
@@ -131,6 +133,7 @@ class JwtSecurityIntegrationTests {
 
         for (String operation : List.of(
                 "GET /api/semanas", "POST /api/semanas", "PUT /api/semanas/2026-11-23",
+                "POST /api/semanas/2026-11-23/gerar",
                 "GET /api/refeicoes", "POST /api/refeicoes",
                 "GET /api/estoque", "POST /api/estoque", "PUT /api/estoque/1", "DELETE /api/estoque/1",
                 "POST /api/noticias", "DELETE /api/noticias/1",

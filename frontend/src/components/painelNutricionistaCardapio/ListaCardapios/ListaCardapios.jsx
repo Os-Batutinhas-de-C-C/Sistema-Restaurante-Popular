@@ -16,6 +16,8 @@ export default function ListaCardapios({
     onSelectRange,
     onPreviousRange,
     onNextRange,
+    onGenerate,
+    generating,
     onEdit,
     onView,
 }) {
@@ -28,6 +30,8 @@ export default function ListaCardapios({
                     onSelectRange={onSelectRange}
                     onPreviousRange={onPreviousRange}
                     onNextRange={onNextRange}
+                    onGenerate={onGenerate}
+                    generating={generating}
                 />
             </Box>
             <Stack component="ul" className={styles.list}>

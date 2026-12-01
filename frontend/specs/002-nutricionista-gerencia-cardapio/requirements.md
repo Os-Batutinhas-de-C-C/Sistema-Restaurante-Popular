@@ -20,7 +20,7 @@ para economizar tempo no cadastro de pratos e combinações recorrentes.
 
 - **RN01:** A tela de gerenciamento de cardápio deve exibir o intervalo da semana em andamento no cabeçalho e permitir a navegação entre os dias da semana (Segunda a Sexta).
 - **RN02:** O formulário de composição nutricional deve conter campos para: Prato Proteico, Opção Proteica, Acompanhamento 1, Acompanhamento 2, Guarnição, Salada do Dia, Sobremesa, Suco Natural e Valor Calórico Estimado (kcal).
-- **RN03:** O botão "Gerar Cardápio" (associado ao RF005) deverá, em um momento futuro de integração backend, preencher os campos automaticamente com base em sugestões. Por ora, seu comportamento no frontend será apenas de *stub* (sem ação complexa).
+- **RN03:** A geração automática da semana está disponível no painel `/painel-nutricionista-cardapio`, ao lado de “Anterior”. A tela de gerenciamento diário não apresenta o botão “Gerar Cardápio”; nela, a nutricionista pode editar individualmente cada dia e copiar dados do histórico.
 - **RN04:** O botão "Copiar Do Histórico" deve abrir um Modal (Dialog) sobreposto à tela.
 - **RN05:** O Modal de Histórico deve permitir filtrar cardápios passados por "Data inicial", "Data final" e "Pesquisar" (texto livre, ex: prato principal).
 - **RN06:** No Modal de Histórico, a nutricionista só pode selecionar um cardápio por vez (Radio Button). A seleção copia os dados daquele dia para os campos do formulário atual, substituindo o que estiver preenchido.
@@ -39,5 +39,5 @@ para economizar tempo no cadastro de pratos e combinações recorrentes.
 **Então** o modal é fechado e os campos do formulário de gerenciamento são preenchidos instantaneamente com os dados do cardápio selecionado.
 
 ## Restrições
-- O sistema ainda não possui backend. O salvamento, a pesquisa de histórico e a geração de cardápio devem operar em cima de mocks locais (arquivos JSON ou states).
+- O salvamento e a consulta do histórico usam a API integrada. A geração automática é uma operação backend iniciada pelo painel semanal; não deve ser simulada com mocks locais.
 - Seguir os Design Tokens mapeados (MUI) rigorosamente.

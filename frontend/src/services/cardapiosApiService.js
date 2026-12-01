@@ -17,6 +17,15 @@ export async function listarSemanasApi(options = {}) {
     return data.map(validarSemana);
 }
 
+export async function gerarCardapioSemanaApi(dataReferencia, options = {}) {
+    const segunda = obterSegundaIso(dataDeIsoLocal(dataReferencia));
+    const { data } = await apiRequest(`/semanas/${segunda}/gerar`, {
+        ...options,
+        method: "POST",
+    });
+    return validarSemana(data);
+}
+
 export async function listarCardapiosPublicosApi(options = {}) {
     const { data } = await apiRequest("/cardapios/publicos", options);
     if (!Array.isArray(data)) {

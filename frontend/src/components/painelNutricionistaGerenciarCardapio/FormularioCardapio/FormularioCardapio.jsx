@@ -1,4 +1,4 @@
-import { ContentCopy, AutoAwesome } from "@mui/icons-material";
+import { ContentCopy } from "@mui/icons-material";
 import { Box, Button, Card, CircularProgress, Stack, TextField, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { camposCardapio } from "../../../services/gerenciamentoCardapioService";
@@ -17,9 +17,6 @@ export default function FormularioCardapio({ dia, data, valores, onChange, onSav
                     <Typography variant="body2" color="text.secondary">Defina a composição nutricional para o almoço.</Typography>
                 </Box>
                 <Stack direction={{ xs: "column", md: "row" }} className={styles.actions}>
-                    <Button variant="contained" size="small" startIcon={<AutoAwesome />} onClick={() => {}} sx={{ textTransform: "none" }}>
-                        Gerar Cardápio
-                    </Button>
                     <Button variant="contained" size="small" startIcon={<ContentCopy />} onClick={onOpenHistory} sx={{ textTransform: "none" }}>
                         Copiar Do Histórico
                     </Button>

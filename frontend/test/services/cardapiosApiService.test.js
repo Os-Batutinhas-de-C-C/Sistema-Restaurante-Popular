@@ -3,6 +3,7 @@ import { apiRequest } from "../../src/services/apiClient";
 import {
     dataDeIsoLocal,
     dataIsoLocal,
+    gerarCardapioSemanaApi,
     mapearRefeicao,
     mapearSemanaParaDias,
     obterSegundaIso,
@@ -53,6 +54,14 @@ describe("cardapiosApiService", () => {
         expect(mapearRefeicao(null)).toBeNull();
         expect(mapearSemanaParaDias(semana)).toHaveLength(5);
         expect(mapearSemanaParaDias(semana)[0].nome).toBe("Segunda-feira");
+    });
+
+    it("solicita geração para a segunda-feira da semana e valida a resposta", async () => {
+        apiRequest.mockResolvedValueOnce({ data: semana });
+
+        await gerarCardapioSemanaApi("2026-11-11");
+
+        expect(apiRequest).toHaveBeenCalledWith("/semanas/2026-11-09/gerar", { method: "POST" });
     });
 
     it("transforma histórico em linhas editáveis", () => {

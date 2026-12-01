@@ -27,6 +27,7 @@ Nome e e-mail aceitam até 255 caracteres Unicode e são normalizados apenas por
 ## Semana, refeições e métricas
 
 - `Semana.data` é uma segunda-feira e é única. A API devolve cinco slots de refeição na ordem segunda a sexta; slot vazio é `null`.
+- `POST /api/semanas/{data}/gerar` normaliza a data de referência para segunda-feira, escolhe cinco refeições distintas ligadas a semanas anteriores no banco local e substitui os slots em uma transação sem alterar desperdício/fichas. O endpoint é o comando interno de geração, não uma fonte de refeições externa. Se necessário, o inicializador associa sugestões a uma semana histórica para manter as opções no mesmo fluxo de histórico.
 - `semana_cardapio_slots` persiste `posicao` de 0 a 4 e aceita uma refeição compartilhada por múltiplas semanas. Refeições também podem existir sem semana.
 - `saladaDoDia` integra model, DTO, conversores e schema.
 - As listas de desperdício e fichas têm coluna de posição persistente (`@OrderColumn`) para que operações diárias preservem os índices já armazenados.

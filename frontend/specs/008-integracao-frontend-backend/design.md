@@ -22,7 +22,7 @@ O cardápio semanal usa `Semana.data` como segunda-feira e cinco posições de r
 - Formulários só mostram sucesso depois da resposta do backend e conservam valores em caso de falha.
 - Estoque exibe o status calculado pela API, não solicita status manual. Edição e exclusão usam PUT/DELETE.
 - Mensagens usam a rota pública anônima com assunto/texto e as rotas administrativas protegidas para lista/exclusão.
-- O cardápio público usa `GET /api/cardapios/publicos`. A área nutricionista usa `GET /api/semanas` e envia as cinco posições ao criar/atualizar uma semana, preservando os IDs de refeições já existentes.
+- O cardápio público usa `GET /api/cardapios/publicos`. A área nutricionista usa `GET /api/semanas` e envia as cinco posições ao criar/atualizar uma semana, preservando os IDs de refeições já existentes. A geração automática usa `POST /api/semanas/{data}/gerar` como comando interno para substituir os cinco slots da segunda-feira normalizada, escolhendo pratos associados a semanas anteriores do banco local e preservando fichas/desperdício; o botão fica no painel semanal junto a “Anterior”. Não há fonte externa para os pratos.
 - O dashboard nutricionista usa cardápio/desperdício de `/api/semanas` e fichas de `/api/fichas/hoje`. O registro diário de desperdício atualiza somente o índice do dia e preserva as fichas no servidor.
 
 ## Meu Perfil

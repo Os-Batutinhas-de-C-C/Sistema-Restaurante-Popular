@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Alert, Box, Button, Skeleton, Stack } from "@mui/material";
+import { Alert, Box, Button, Skeleton, Snackbar, Stack } from "@mui/material";
 import NavbarPainel from "../NavbarPainel/NavbarPainel";
 import useFichasDia from "../../services/useFichasDia";
 import { dataIsoFortaleza } from "../../services/fichasService";
@@ -12,6 +12,7 @@ import {
     obterGraficosSemana,
     obterIntervaloSemanaAtual,
 } from "../../services/cardapioService.js";
+import { gerarCardapioSemanaApi, mapearSemanaParaDias, obterSegundaIso } from "../../services/cardapiosApiService";
 import GraficosCardapio from "./GraficosCardapio/GraficosCardapio";
 import ListaCardapios from "./ListaCardapios/ListaCardapios";
 import ModalRefeicao from "./ModalRefeicao/ModalRefeicao";
@@ -39,6 +40,8 @@ export default function PainelNutricionistaCardapio() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [refreshKey, setRefreshKey] = useState(0);
+    const [generating, setGenerating] = useState(false);
+    const [generationFeedback, setGenerationFeedback] = useState(null);
     const loadSequence = useRef(0);
 
     useEffect(() => {
@@ -80,6 +83,28 @@ export default function PainelNutricionistaCardapio() {
         fichasDia.recarregar();
     };
 
+    const gerarCardapio = async () => {
+        if (!intervaloSelecionado?.from || !intervaloSelecionado?.to || generating) return;
+        setGenerating(true);
+        try {
+            const segunda = obterSegundaIso(intervaloSelecionado.from);
+            const semanaGerada = await gerarCardapioSemanaApi(segunda);
+            setSemanas((atuais) => [
+                ...atuais.filter((semana) => semana.data !== semanaGerada.data),
+                semanaGerada,
+            ].sort((a, b) => a.data.localeCompare(b.data)));
+            setTodosCardapios((atuais) => [
+                ...atuais.filter(({ dia }) => obterSegundaIso(new Date(`${dia}T12:00:00`)) !== semanaGerada.data),
+                ...mapearSemanaParaDias(semanaGerada),
+            ]);
+            setGenerationFeedback({ severity: "success", message: "Cardápio da semana gerado com sucesso." });
+        } catch (erro) {
+            setGenerationFeedback({ severity: "error", message: erro?.message || "Não foi possível gerar o cardápio da semana." });
+        } finally {
+            setGenerating(false);
+        }
+    };
+
     const navegarPeriodo = (quantidadeSemanas) => {
         setIntervaloEscolhido((atual) => {
             const referencia = atual ?? intervaloSelecionado;
@@ -112,6 +137,8 @@ export default function PainelNutricionistaCardapio() {
                             onSelectRange={setIntervaloEscolhido}
                             onPreviousRange={() => navegarPeriodo(-1)}
                             onNextRange={() => navegarPeriodo(1)}
+                            onGenerate={gerarCardapio}
+                            generating={generating}
                             onEdit={(date) => router.push(`/painel-nutricionista-cardapio/gerenciar/${date}`)}
                             onView={setRefeicaoSelecionada}
                         />
@@ -122,6 +149,18 @@ export default function PainelNutricionistaCardapio() {
                 refeicao={refeicaoSelecionada}
                 onClose={() => setRefeicaoSelecionada(null)}
             />
+            <Snackbar
+                open={Boolean(generationFeedback)}
+                autoHideDuration={5000}
+                onClose={() => setGenerationFeedback(null)}
+                anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+            >
+                {generationFeedback ? (
+                    <Alert severity={generationFeedback.severity} variant="filled" onClose={() => setGenerationFeedback(null)}>
+                        {generationFeedback.message}
+                    </Alert>
+                ) : undefined}
+            </Snackbar>
         </Box>
     );
 }
