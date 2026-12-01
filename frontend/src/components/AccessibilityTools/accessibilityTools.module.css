@@ -1,12 +1,12 @@
 ﻿.toolbarContainer {
   position: fixed;
   z-index: 1200;
-  left: 58px;
+  left: 12px;
   bottom: 16px;
   display: flex;
   justify-content: flex-start;
   width: max-content;
-  max-width: calc(100vw - 68px);
+  max-width: calc(100vw - 24px);
 }
 
 .toolbarContainer.collapsed {
@@ -70,6 +70,12 @@
   border-color: #fff !important;
 }
 
+:global(html[data-high-contrast="true"]) .toolbar :global(.MuiButton-root) *,
+:global(html[data-high-contrast="true"]) .toggleButton * {
+  color: inherit !important;
+  background-color: transparent !important;
+}
+
 :global(html[data-high-contrast="true"]) .toolbar :global(.MuiButton-root[aria-pressed="true"]) {
   color: #000 !important;
   background-color: #ff0 !important;
@@ -91,9 +97,9 @@
 
 @media (max-width: 480px) {
   .toolbarContainer {
-    left: 56px;
+    left: 12px;
     bottom: 16px;
-    max-width: calc(100vw - 64px);
+    max-width: calc(100vw - 24px);
   }
 
   .toolbar {

@@ -74,8 +74,19 @@ export default function AccessibilityTools() {
                 return;
             }
 
-            const buttonBottom = button.getBoundingClientRect().bottom;
-            container.style.bottom = String(Math.max(8, Math.floor(window.innerHeight - buttonBottom))) + "px";
+            const buttonRect = button.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            const gap = 8;
+            const maxLeft = Math.max(8, window.innerWidth - containerRect.width - 8);
+            const left = Math.min(Math.max(8, buttonRect.left), maxLeft);
+            let top = buttonRect.bottom + gap;
+
+            if (top + containerRect.height > window.innerHeight - 8) {
+                top = Math.max(8, buttonRect.top - containerRect.height - gap);
+            }
+
+            container.style.left = String(Math.floor(left)) + "px";
+            container.style.bottom = String(Math.max(8, Math.floor(window.innerHeight - top - containerRect.height))) + "px";
         };
 
         window.requestAnimationFrame(align);
@@ -85,6 +96,10 @@ export default function AccessibilityTools() {
         window.addEventListener("resize", alignToolbarWithVlibras);
         return () => window.removeEventListener("resize", alignToolbarWithVlibras);
     }, [alignToolbarWithVlibras]);
+
+    useEffect(() => {
+        alignToolbarWithVlibras();
+    }, [alignToolbarWithVlibras, toolbarExpanded]);
 
     function initializeVlibras() {
         const Widget = window.VLibras?.Widget;
@@ -111,7 +126,7 @@ export default function AccessibilityTools() {
                 ref={toolbarContainer}
                 data-accessibility-tools=""
                 className={toolbarExpanded ? styles.toolbarContainer : styles.toolbarContainer + " " + styles.collapsed}
-                style={{ position: "fixed", left: 58, bottom: 16, zIndex: 1200, width: "max-content", maxWidth: "calc(100vw - 68px)" }}
+                style={{ position: "fixed", left: 12, bottom: 16, zIndex: 1200, width: "max-content", maxWidth: "calc(100vw - 24px)" }}
             >
                 <Paper component="section" className={styles.toolbar} elevation={1} aria-label="Recursos de acessibilidade">
                     <Stack direction="row" className={styles.toolbarLayout}>
