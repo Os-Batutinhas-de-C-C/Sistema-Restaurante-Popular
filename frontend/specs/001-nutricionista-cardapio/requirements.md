@@ -41,6 +41,12 @@ para visualizar a relação de fichas vendidas e o nível de desperdício ao lon
 **Quando** a ação é disparada  
 **Então** um modal flutuante é aberto com os detalhes completos da refeição, sem navegar para outra página.
 
+### Cenário 4 — Resumo em tela móvel
+**Dado que** a nutricionista consulta a lista em uma tela móvel
+**Quando** um cardápio possui mais de quatro itens preenchidos
+**Então** o resumo exibe os quatro primeiros itens e reticências
+**E** o modal de visualização continua exibindo os detalhes completos, incluindo o suco quando cadastrado.
+
 ## Restrições
 - Como não há integração com backend no momento, os dados dos gráficos (Fichas e Desperdício) e a lista da semana devem ser consumidos de um mock no diretório de `services`.
 - Deve utilizar exclusivamente componentes da biblioteca Material UI (MUI).

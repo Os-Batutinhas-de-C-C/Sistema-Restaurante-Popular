@@ -1,5 +1,10 @@
 # Tasks — Painel Nutricionista: Visão Geral e Gráficos
 
+## Ajustes da prévia
+
+- [x] Limitar o resumo móvel a quatro itens com reticências quando houver mais conteúdo.
+- [x] Ler o suco pelo campo normalizado `sucoNatural` no modal e omitir detalhes opcionais vazios.
+
 ## Implementação
 
 - [x] **T01 — Estrutura Base e Mock de Dados**

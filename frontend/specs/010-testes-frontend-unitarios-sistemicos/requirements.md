@@ -26,7 +26,8 @@ Os testes devem verificar a seleção da semana e a criação dos cinco dias pen
 
 Os testes devem comprovar que:
 
-- o resumo da Nutricionista exibe entregues/capacidade, percentual e barra;
+  - o card público de fichas mostra a quantidade restante e a capacidade total, com barra proporcional, sem usar as fichas vendidas como valor principal;
+  - o resumo da Nutricionista exibe entregues/capacidade e barra, sem texto percentual;
 - o resumo não exibe “Restam” nem o campo textual separado de capacidade;
 - a lista de Cardápios exibe cinco pendências sem o botão adicional removido.
 

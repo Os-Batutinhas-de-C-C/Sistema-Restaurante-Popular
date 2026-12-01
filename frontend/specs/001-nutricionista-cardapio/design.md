@@ -59,6 +59,7 @@ A nutricionista deve conseguir acompanhar, em uma única visualização, o plane
 
 - **Desktop (telas maiores):** Layout dividido em duas colunas centrais. Coluna esquerda ocupando aprox. 40% (Gráficos empilhados) e coluna direita 60% (Lista de cardápios).
 - **Mobile (a partir de 360px):** Layout em coluna única. A seção de gráficos aparece no topo e a lista de cardápios vem logo abaixo. Botões de ação da lista devem ter tamanho acessível (touch target de no mínimo 44x44px).
+- Na lista móvel, o resumo mostra no máximo quatro itens alimentares e acrescenta reticências quando houver mais; a ação de visualizar abre o conteúdo completo.
 
 ## Acessibilidade
 

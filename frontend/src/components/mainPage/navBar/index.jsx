@@ -7,42 +7,41 @@ import Container from '@mui/material/Container';
 import Button from '@mui/material/Button';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
 import LockIcon from '@mui/icons-material/Lock';
+import { consultarStatusRestaurante } from '@/services/restauranteService';
 import './style.css';
 
 const pages = [
     { label: 'Notícias',    id: 'noticias' },
-    { label: 'Fichas',      id: 'fichas' },   
-    { label: 'Orientações', id: 'orientacao' },  
     { label: 'Cardápio',    id: 'cardapio' },
-    { label: 'Localização', id: 'localizacao' },
     { label: 'Oficinas',    id: 'oficinas-ou-cursos' },
+    { label: 'Localização', id: 'localizacao' },
 ];
-
-const ABRE  = 10 * 60 + 30;
-const FECHA = 13 * 60 + 30;   
-
-function estaAberto(agora = new Date()) {
-    const p = Object.fromEntries(
-        new Intl.DateTimeFormat('en-US', {
-            timeZone: 'America/Fortaleza',
-            weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-        }).formatToParts(agora).map(x => [x.type, x.value])
-    );
-    const util = !['Sat', 'Sun'].includes(p.weekday);
-    const min = Number(p.hour) * 60 + Number(p.minute);
-    return util && min >= ABRE && min < FECHA;
-}
 
 export default function NavBar() {
     const [aberto, setAberto] = useState(null);
+    const [erroStatus, setErroStatus] = useState(false);
     const [secaoAtiva, setSecaoAtiva] = useState('noticias');
     const secaoPendente = useRef(null);
     const timeoutSecao = useRef(null);
     const atualizarSecaoRef = useRef(null);
 
-    const selecionarSecao = (id) => {
+    const selecionarSecao = (id, link) => {
         secaoPendente.current = id;
         setSecaoAtiva(id);
+
+        const navigation = link?.closest('#navigation');
+        if (navigation && navigation.scrollWidth > navigation.clientWidth) {
+            const navBounds = navigation.getBoundingClientRect();
+            const linkBounds = link.getBoundingClientRect();
+            const navCenter = navBounds.left + navigation.clientLeft + navigation.clientWidth / 2;
+            const linkCenter = (linkBounds.left + linkBounds.right) / 2;
+            const deslocamento = linkCenter - navCenter;
+
+            if (Math.abs(deslocamento) > 1) {
+                navigation.scrollTo({ left: navigation.scrollLeft + deslocamento, behavior: 'smooth' });
+            }
+        }
+
         clearTimeout(timeoutSecao.current);
         timeoutSecao.current = setTimeout(() => {
             secaoPendente.current = null;
@@ -51,10 +50,27 @@ export default function NavBar() {
     };
 
     useEffect(() => {
-        const atualizar = () => setAberto(estaAberto());
+        let ativo = true;
+        const atualizar = async () => {
+            try {
+                const status = await consultarStatusRestaurante();
+                if (ativo) {
+                    setAberto(status.aberto);
+                    setErroStatus(false);
+                }
+            } catch {
+                if (ativo) {
+                    setAberto(null);
+                    setErroStatus(true);
+                }
+            }
+        };
         atualizar();
         const id = setInterval(atualizar, 60_000);
-        return () => clearInterval(id);
+        return () => {
+            ativo = false;
+            clearInterval(id);
+        };
     }, []);
 
     useEffect(() => {
@@ -124,7 +140,7 @@ export default function NavBar() {
                                 key={id}
                                 href={`#${id}`}
                                 aria-current={secaoAtiva === id ? 'location' : undefined}
-                                onClick={() => selecionarSecao(id)}
+                                onClick={(event) => selecionarSecao(id, event.currentTarget)}
                             >
                                 {label}
                             </a>
@@ -138,6 +154,7 @@ export default function NavBar() {
                                 {aberto ? 'Aberto' : 'Fechado'}
                             </span>
                         )}
+                        {erroStatus && <span id="status" className="statusIndisponivel" role="status">Status indisponível</span>}
                         <Button id="entrar" startIcon={<LockIcon />} href='/login'>Entrar</Button>
                     </div>
                 </Toolbar>
