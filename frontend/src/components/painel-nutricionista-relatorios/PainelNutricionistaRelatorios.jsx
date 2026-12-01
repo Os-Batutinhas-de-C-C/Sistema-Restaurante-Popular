@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Alert, Box, Button, Snackbar, Stack, Typography } from "@mui/material";
+import { Alert, Box, Button, Snackbar, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
 import NavbarPainel from "../NavbarPainel/NavbarPainel";
 import {
     calcularIndicadores,
@@ -24,6 +24,8 @@ import TabelaRelatorio from "./TabelaRelatorio";
 import styles from "./painelNutricionistaRelatorios.module.css";
 
 export default function PainelNutricionistaRelatorios() {
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down("md"));
     const [periodo, setPeriodo] = useState(obterPeriodoInicial);
     const [relatorios, setRelatorios] = useState([]);
     const [carregando, setCarregando] = useState(true);
@@ -146,6 +148,7 @@ export default function PainelNutricionistaRelatorios() {
                             <TabelaRelatorio
                                 relatorios={relatoriosFormatados}
                                 onEditar={setRelatorioSelecionado}
+                                isMobile={isMobile}
                             />
                         </>
                     )}

@@ -54,7 +54,8 @@ export default function SeletorIntervaloDatas({
                     maxWidth: 320,
                     "& .MuiInputLabel-root": {
                         color: "#686868",
-                        fontSize: 10,
+                        fontSize: 14,
+                        "&.MuiInputLabel-shrink": { fontSize: 14 },
                     },
                     "& .MuiInputBase-input": {
                         color: "#959595",
@@ -81,6 +82,13 @@ export default function SeletorIntervaloDatas({
                                     aria-expanded={aberto}
                                     onClick={abrirCalendario}
                                     edge="end"
+                                    sx={{
+                                        backgroundColor: "#ffffff",
+                                        color: "#334155",
+                                        border: "1px solid #d4d4d4",
+                                        borderRadius: "4px",
+                                        "&:hover": { backgroundColor: "#f8fafc" },
+                                    }}
                                 >
                                     <CalendarMonthOutlinedIcon sx={{ fontSize: 23 }} />
                                 </IconButton>

@@ -71,7 +71,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/noticias").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/cardapios/publicos").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/fichas/hoje").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/status-restaurante", "/api/impacto-restaurante").permitAll()
+                        .requestMatchers(HttpMethod.PUT, "/api/status-restaurante", "/api/impacto-restaurante")
+                        .hasRole("NUTRICIONISTA")
                         .requestMatchers(HttpMethod.POST, "/api/fichas/hoje/incrementos").hasRole("CAIXA")
+                        .requestMatchers(HttpMethod.PUT, "/api/fichas/hoje").hasRole("CAIXA")
                         .requestMatchers(HttpMethod.POST, "/api/mensagens/publicas").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/oficinas-ou-cursos/publicas").permitAll()
                         .requestMatchers(HttpMethod.POST,

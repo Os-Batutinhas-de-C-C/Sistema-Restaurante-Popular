@@ -1,19 +1,20 @@
-import { Box, Card, LinearProgress, Stack, Typography } from "@mui/material";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import { Box, Card, IconButton, LinearProgress, Stack, Typography } from "@mui/material";
 import { percentualFichas } from "../../../services/fichasService";
 import styles from "./resumoMetricas.module.css";
 
 // Subcomponente de apresentação usado para manter o padrão entre as métricas.
-function Metric({ title, value, suffix, children, borderLeft = false }) {
+function Metric({ title, value, suffix, children, borderLeft = false, action }) {
     return (
         <Box
             className={`${styles.metric} ${borderLeft ? styles.secondaryMetric : ""}`}
         >
-            <Typography
-                variant="overline"
-                className={styles.label}
-            >
-                {title}
-            </Typography>
+            <Stack direction="row" className={styles.metricHeading}>
+                <Typography variant="overline" className={styles.label}>
+                    {title}
+                </Typography>
+                {action}
+            </Stack>
             <Stack direction="row" spacing={0.75} sx={{ alignItems: "baseline" }}>
                 <Typography
                     variant="h4"
@@ -36,7 +37,7 @@ function Metric({ title, value, suffix, children, borderLeft = false }) {
  * Os cálculos ficam aqui para que o componente continue "dumb": ele recebe
  * dados simples e apenas transforma esses dados em uma representação visual.
  */
-export default function ResumoMetricas({ dadosDashboard, somenteLeitura = false }) {
+export default function ResumoMetricas({ dadosDashboard, somenteLeitura = false, onEditWaste }) {
     // Normaliza valores ausentes para evitar resultados inválidos na interface.
     const fichasDisponiveis = Number.isSafeInteger(dadosDashboard?.fichasEntregues);
     const fichasEntregues = fichasDisponiveis ? dadosDashboard.fichasEntregues : "—";
@@ -80,17 +81,12 @@ export default function ResumoMetricas({ dadosDashboard, somenteLeitura = false 
                 >
                     <Stack spacing={0.75} className={styles.details}>
                         {fichasDisponiveis && capacidadeDisponivel && (
-                            <>
-                                <Typography variant="caption" className={styles.grayText}>
-                                    {Math.round(percentual)}% da capacidade diária
-                                </Typography>
-                                <LinearProgress
-                                    variant="determinate"
-                                    value={percentual}
-                                    aria-label="Capacidade diária de fichas entregues"
-                                    className={styles.progress}
-                                />
-                            </>
+                            <LinearProgress
+                                variant="determinate"
+                                value={percentual}
+                                aria-label="Capacidade diária de fichas entregues"
+                                className={styles.progress}
+                            />
                         )}
                         {!fichasDisponiveis && (
                             <Typography variant="caption" className={styles.blueText}>
@@ -104,6 +100,16 @@ export default function ResumoMetricas({ dadosDashboard, somenteLeitura = false 
                     value={desperdicio}
                     suffix="kg"
                     borderLeft
+                    action={!somenteLeitura && (
+                        <IconButton
+                            size="small"
+                            aria-label="Editar desperdício do dia"
+                            onClick={onEditWaste}
+                            className={styles.editWasteButton}
+                        >
+                            <EditOutlinedIcon fontSize="small" />
+                        </IconButton>
+                    )}
                 >
                     <Stack spacing={0.25} className={styles.details}>
                         <Typography variant="caption" className={styles.blueText}>

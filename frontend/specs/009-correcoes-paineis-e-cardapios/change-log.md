@@ -21,3 +21,11 @@
 - O cartão da Nutricionista foi ajustado para usar os mesmos campos do Caixa: `entregues / capacidade`, percentual e barra de progresso.
 - O texto separado “Capacidade diária” foi removido do cartão da Nutricionista.
 - O botão “Adicionar cardápio do dia” foi removido da tela de Cardápios; as pendências continuam visíveis.
+
+## 01/12/2026 — Ajuste dos indicadores
+
+- Removido dos requisitos e do design o texto percentual dos cartões de fichas; a capacidade e a barra de progresso permanecem.
+
+## 01/12/2026 — Correção da ficha pública
+
+- A página inicial voltou a destacar o número de fichas restantes no dia, com capacidade total e barra proporcional à disponibilidade. A exibição de fichas entregues/capacidade continua restrita aos painéis operacionais.

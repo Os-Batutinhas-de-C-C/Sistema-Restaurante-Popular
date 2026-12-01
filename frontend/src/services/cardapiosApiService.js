@@ -39,7 +39,7 @@ export function mapearRefeicao(dto) {
         sucoNatural: dto.suco ?? "",
         valorCalorico: dto.calorias == null ? "" : String(dto.calorias),
     };
-    refeicao.resumo = [
+    refeicao.resumoItens = [
         refeicao.pratoProteico,
         refeicao.opcaoProteica,
         refeicao.acompanhamento1,
@@ -48,7 +48,8 @@ export function mapearRefeicao(dto) {
         refeicao.saladaDoDia,
         refeicao.sobremesa,
         refeicao.sucoNatural,
-    ].filter(Boolean).join(", ");
+    ].filter(Boolean);
+    refeicao.resumo = refeicao.resumoItens.join(", ");
     return refeicao;
 }
 

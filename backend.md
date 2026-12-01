@@ -72,6 +72,26 @@ Para habilitar a frequência nas inscrições existentes, aplique também a migr
 psql -d restaurante_popular -v ON_ERROR_STOP=1 -f backend/migrations/V20261124__oficina_frequencia.sql
 ```
 
+### Status do restaurante e Nosso Impacto
+
+Antes de iniciar a versão que publica o status do restaurante e o total acumulado de refeições, aplique uma vez [V20261201__status_e_impacto_restaurante.sql](./backend/migrations/V20261201__status_e_impacto_restaurante.sql) no PostgreSQL configurado. A migração cria a configuração única do restaurante e o registro diário de fichas já acumuladas. A data local de aplicação marca o início da acumulação automática; não são importadas fichas históricas anteriores à migração. Execute da raiz do repositório, depois retorne `SPRING_JPA_HIBERNATE_DDL_AUTO` para `validate` antes de iniciar a aplicação:
+
+```text
+psql -d restaurante_popular -v ON_ERROR_STOP=1 -f backend/migrations/V20261201__status_e_impacto_restaurante.sql
+```
+
+As rotas públicas de leitura são:
+
+- `GET /api/status-restaurante`: responde `aberto` e `origem` (`automatico` ou `manual`). Sem substituição manual, aplica dias úteis, das 10h30 às 13h30 em `America/Fortaleza`.
+- `GET /api/impacto-restaurante`: responde `refeicoesServidas`; o valor é `null` até ser informado ou acumulado pela primeira vez.
+
+As rotas de escrita exigem JWT do perfil Nutricionista:
+
+- `PUT /api/status-restaurante`, corpo `{"aberto":false}` ou `{"aberto":true}`. Confirmar o fechamento também finaliza as fichas da data local.
+- `PUT /api/impacto-restaurante`, corpo `{"refeicoesServidas":333574}`. O valor precisa ser um inteiro não negativo e representa o total acumulado editável.
+
+Em dias úteis, o backend finaliza automaticamente a contagem às 13h30 em `America/Fortaleza`. O primeiro fechamento daquele dia — manual ou automático — soma ao impacto o total de fichas vendidas registrado para a data. Uma chave única por data impede somas duplicadas se ambos os gatilhos ocorrerem. Ao iniciar, o backend também recupera dias úteis pendentes desde a data da migração, usando as contagens diárias persistidas.
+
 ### Frequência de Oficinas ou Cursos
 
 As rotas abaixo exigem um JWT de perfil Gestor. O `GET /api/oficinas-ou-cursos/{id}/frequencia` responde sem cache com `agora`, o objeto completo `evento` e `inscricoes` em ordem crescente de inscrição (`id`), cada uma com `id`, `cpf`, `dataNascimento`, `email` e `presente`. Inscrições existentes recebem `presente: false` pela migração.

@@ -14,6 +14,8 @@ html {
     --rp-primary-hover: #1565c0;
     --rp-card-radius: 12px;
     --rp-card-shadow: 0 1px 3px rgb(15 23 42 / 6%);
+    --rp-action-icon-target-size: 44px;
+    --rp-action-icon-glyph-size: 24px;
 }
 
 @media (prefers-color-scheme: dark) {

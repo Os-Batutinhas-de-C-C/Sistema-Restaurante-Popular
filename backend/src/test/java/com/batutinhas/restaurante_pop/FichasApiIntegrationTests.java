@@ -68,6 +68,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class FichasApiIntegrationTests {
     private static final String TODAY_PATH = "/api/fichas/hoje";
     private static final String INCREMENT_PATH = TODAY_PATH + "/incrementos";
+    private static final String UPDATE_PATH = TODAY_PATH;
     private static final String WASTE_PATH = "/api/desperdicio/hoje";
     private static final String PASSWORD = "fichas-test-password";
     private static final LocalDate MONDAY = LocalDate.of(2026, 11, 2);
@@ -165,6 +166,78 @@ class FichasApiIntegrationTests {
     }
 
     @Test
+    void onlyCaixaMaySetTheAbsoluteDailyTotal() throws Exception {
+        assertEquals(401, update(null, 20).statusCode());
+        assertEquals(401, update("malformed-token", 20).statusCode());
+        assertEquals(403, update(token(nutricionista), 20).statusCode());
+        assertEquals(403, update(token(gestor), 20).statusCode());
+        assertEquals(0, semanaRepository.count());
+
+        assertCounter(update(token(caixa), 20), "2026-11-03", 20, true);
+        assertEquals(20, countAt(snapshot(MONDAY), 1));
+    }
+
+    @Test
+    void absoluteDailyTotalRejectsNonIntegersAndValuesOutsideCapacity() throws Exception {
+        String bearer = token(caixa);
+        for (Object value : List.of(-1, 301, 1.5)) {
+            HttpResponse<String> response = request("PUT", UPDATE_PATH, bearer, Map.of("entregues", value));
+            assertEquals(400, response.statusCode(), response.body());
+            assertEquals("FICHAS_INVALID_QUANTITY", json(response).path("code").asText());
+        }
+        assertEquals(0, semanaRepository.count());
+    }
+
+    @Test
+    void absoluteDailyTotalPersistsInTheWeekdaySlotAndPreservesOtherWeekData() throws Exception {
+        seedWeek(List.of(9, 12, 7, 3, 5), Arrays.asList(1.2, 2.4), null);
+        WeekSnapshot before = snapshot(MONDAY);
+
+        assertCounter(update(token(caixa), 300), "2026-11-03", 300, false);
+
+        WeekSnapshot after = snapshot(MONDAY);
+        assertEquals(List.of(9, 300, 7, 3, 5), after.tickets());
+        assertEquals(before.waste(), after.waste());
+        assertEquals(before.mealIds(), after.mealIds());
+    }
+
+    @Test
+    void absoluteDailyTotalIsRejectedOnWeekendsWithoutChangingHistory() throws Exception {
+        seedWeek(List.of(0, 0, 0, 0, 23), List.of(), null);
+        WeekSnapshot before = snapshot(MONDAY);
+        fichaTestClock.set(Instant.parse("2026-11-07T15:00:00Z"));
+
+        assertError(update(token(caixa), 10), 409, "FICHAS_CLOSED_DAY");
+
+        assertEquals(before, snapshot(MONDAY));
+    }
+
+    @Test
+    void concurrentAbsoluteUpdatesLeaveOneWholeSubmittedValue() throws Exception {
+        seedWeek(List.of(10, 25, 20, 30, 40), List.of(), null);
+        String bearer = token(caixa);
+        List<Integer> values = List.of(80, 120, 160, 200);
+        ExecutorService executor = Executors.newFixedThreadPool(values.size());
+        CountDownLatch start = new CountDownLatch(1);
+        try {
+            List<Future<HttpResponse<String>>> pending = values.stream().map(value -> executor.submit(() -> {
+                if (!start.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("Concurrent start timed out");
+                return update(bearer, value);
+            })).toList();
+            start.countDown();
+            for (Future<HttpResponse<String>> result : pending) {
+                HttpResponse<String> response = result.get(30, TimeUnit.SECONDS);
+                assertEquals(200, response.statusCode(), response.body());
+            }
+        } finally {
+            start.countDown();
+            executor.shutdownNow();
+            assertTrue(executor.awaitTermination(10, TimeUnit.SECONDS));
+        }
+        assertTrue(values.contains(countAt(snapshot(MONDAY), 1)));
+    }
+
+    @Test
     void firstRegistrationNeedsNoMenuAndClientCannotChooseTheDayOrQuantity() throws Exception {
         HttpResponse<String> response = request("POST", INCREMENT_PATH + "?data=2099-01-05", token(caixa),
                 Map.of("data", "2099-01-05", "quantidade", 300, "entregues", 300));
@@ -209,18 +282,18 @@ class FichasApiIntegrationTests {
         String cashierToken = token(caixa);
         assertCounter(increment(cashierToken), "2026-11-03", 1, true);
         Map<String, Object> staleMenu = Map.of(
-                "fichasVendidas", List.of(), "desperdicio", List.of(2.0),
+                "desperdicio", List.of(2.0),
                 "cardapio", Collections.nCopies(5, null));
         HttpResponse<String> updated = request("PUT", "/api/semanas/2026-11-02", nutritionToken, staleMenu);
         assertEquals(200, updated.statusCode());
         assertEquals(1, countAt(snapshot(MONDAY), 1));
         assertEquals(List.of(2.0), snapshot(MONDAY).waste());
 
-        Map<String, Object> forgedMenu = Map.of(
+        Map<String, Object> explicitCorrection = Map.of(
                 "fichasVendidas", List.of(300, 300, 300, 300, 300),
                 "desperdicio", List.of(2.0), "cardapio", Collections.nCopies(5, null));
-        assertEquals(200, request("PUT", "/api/semanas/2026-11-02", token(nutricionista), forgedMenu).statusCode());
-        assertCounter(request("GET", TODAY_PATH, null, null), "2026-11-03", 1, true);
+        assertEquals(200, request("PUT", "/api/semanas/2026-11-02", token(nutricionista), explicitCorrection).statusCode());
+        assertCounter(request("GET", TODAY_PATH, null, null), "2026-11-03", 300, false);
     }
 
     @Test
@@ -379,6 +452,10 @@ class FichasApiIntegrationTests {
 
     private HttpResponse<String> increment(String bearer) throws Exception {
         return request("POST", INCREMENT_PATH, bearer, null);
+    }
+
+    private HttpResponse<String> update(String bearer, Object entregues) throws Exception {
+        return request("PUT", UPDATE_PATH, bearer, Map.of("entregues", entregues));
     }
 
     private HttpResponse<String> request(String method, String path, String bearer, Object body) throws Exception {
