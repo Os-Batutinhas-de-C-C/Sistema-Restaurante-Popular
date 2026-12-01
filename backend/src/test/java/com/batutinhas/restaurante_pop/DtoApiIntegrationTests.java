@@ -113,6 +113,11 @@ class DtoApiIntegrationTests {
             catalogo.add(refeicaoRepository.save(refeicao));
         }
 
+        Semana historica = new Semana();
+        historica.setData(java.time.LocalDate.of(2026, 10, 26));
+        historica.setCardapio(catalogo);
+        semanaRepository.save(historica);
+
         Semana existente = new Semana();
         existente.setData(java.time.LocalDate.of(2026, 11, 2));
         existente.setDesperdicio(new java.util.ArrayList<>(java.util.List.of(1.0, 2.0, 3.0, 4.0, 5.0)));
@@ -133,9 +138,45 @@ class DtoApiIntegrationTests {
         HttpResponse<String> created = request("POST", "/api/semanas/2026-11-12/gerar", nutricionista, null);
         assertEquals(200, created.statusCode(), created.body());
         assertTrue(created.body().contains("\"data\":\"2026-11-09\""));
-        assertEquals(2, semanaRepository.count());
+        assertEquals(3, semanaRepository.count());
         assertEquals(5, semanaRepository.findByData(java.time.LocalDate.of(2026, 11, 9)).orElseThrow()
                 .getCardapio().stream().filter(java.util.Objects::nonNull).count());
+    }
+
+    @Test
+    void generationDoesNotUseStandaloneMealsOutsideHistoricalMenus() throws Exception {
+        for (String proteina : java.util.List.of("Frango", "Carne", "Peixe", "Lentilha", "Ovo")) {
+            Refeicao refeicao = new Refeicao();
+            refeicao.setProteina(proteina);
+            refeicao.setGuarnicao("Guarnição " + proteina);
+            refeicaoRepository.save(refeicao);
+        }
+
+        HttpResponse<String> rejected = request("POST", "/api/semanas/2026-11-04/gerar", nutricionista, null);
+
+        assertEquals(400, rejected.statusCode(), rejected.body());
+        assertTrue(rejected.body().contains("BAD_REQUEST"));
+        assertEquals(0, semanaRepository.count());
+    }
+
+    @Test
+    void generationDoesNotUseMealsFromWeeksAfterTheTarget() throws Exception {
+        var catalogo = new java.util.ArrayList<Refeicao>();
+        for (String proteina : java.util.List.of("Frango", "Carne", "Peixe", "Lentilha", "Ovo")) {
+            Refeicao refeicao = new Refeicao();
+            refeicao.setProteina(proteina);
+            refeicao.setGuarnicao("Guarnição " + proteina);
+            catalogo.add(refeicaoRepository.save(refeicao));
+        }
+        Semana futura = new Semana();
+        futura.setData(java.time.LocalDate.of(2026, 11, 9));
+        futura.setCardapio(catalogo);
+        semanaRepository.save(futura);
+
+        HttpResponse<String> rejected = request("POST", "/api/semanas/2026-11-04/gerar", nutricionista, null);
+
+        assertEquals(400, rejected.statusCode(), rejected.body());
+        assertEquals(1, semanaRepository.count());
     }
 
     @Test

@@ -75,7 +75,7 @@ A seleção de intervalo existente deve continuar funcionando. Como os endpoints
 
 A criação ou atualização só deve ser apresentada como concluída depois de uma resposta de sucesso da API. O corpo enviado deve respeitar os DTOs de semana e refeição, incluindo as regras de associação de refeições definidas em `backend/specs/DTOs/requirements.md`.
 
-O painel `/painel-nutricionista-cardapio` também solicita a geração semanal por `POST /api/semanas/{data}/gerar`, usando como `data` a segunda-feira normalizada do período selecionado. Após sucesso, lista e indicadores são atualizados com a resposta persistida. A ação aparece ao lado de “Anterior”; não faz parte do formulário de gerenciamento diário.
+O painel `/painel-nutricionista-cardapio` também envia o comando de geração semanal a `POST /api/semanas/{data}/gerar`, usando como `data` a segunda-feira normalizada do período selecionado. Essa rota interna apenas dispara e persiste a operação; a origem dos pratos é o histórico local de semanas anteriores, não uma API externa ou serviço de recomendação. Após sucesso, lista e indicadores são atualizados com a resposta persistida. A ação aparece ao lado de “Anterior”; não faz parte do formulário de gerenciamento diário.
 
 ### RF004 — Consulta e publicação de notícias
 

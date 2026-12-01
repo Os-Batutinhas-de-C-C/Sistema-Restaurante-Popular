@@ -83,7 +83,8 @@ class SemanaServiceTest {
         semana.setFichasVendidas(new ArrayList<>(List.of(10, 20, 30, 40, 50)));
         var refeicoesGeradas = refeicoesDistintas();
         when(repository.findByDataForUpdate(SEGUNDA)).thenReturn(Optional.of(semana));
-        when(refeicoes.findAll()).thenReturn(refeicoesGeradas);
+        when(repository.findAllByDataBeforeOrderByDataAsc(SEGUNDA))
+                .thenReturn(List.of(semanaHistorica(SEGUNDA.minusWeeks(1), refeicoesGeradas)));
         doNothing().when(repository).flush();
         aceitaSalvar();
 
@@ -106,7 +107,8 @@ class SemanaServiceTest {
     void geraSemanaAusente() {
         var refeicoesGeradas = refeicoesDistintas();
         when(repository.findByDataForUpdate(SEGUNDA)).thenReturn(Optional.empty());
-        when(refeicoes.findAll()).thenReturn(refeicoesGeradas);
+        when(repository.findAllByDataBeforeOrderByDataAsc(SEGUNDA))
+                .thenReturn(List.of(semanaHistorica(SEGUNDA.minusWeeks(1), refeicoesGeradas)));
         aceitaSalvar();
 
         var resposta = service.gerar(SEGUNDA);
@@ -119,14 +121,18 @@ class SemanaServiceTest {
     }
 
     @Test
-    @DisplayName("Geração falha sem salvar quando não existem cinco refeições distintas")
-    void rejeitaCatalogoInsuficiente() {
-        when(refeicoes.findAll()).thenReturn(List.of(refeicao("Frango"), refeicao("Frango"), refeicao("Carne")));
+    @DisplayName("Geração ignora refeições avulsas sem associação a semanas históricas")
+    void rejeitaRefeicoesAvulsasSemHistorico() {
+        when(refeicoes.findAll()).thenReturn(refeicoesDistintas());
+        when(repository.findAllByDataBeforeOrderByDataAsc(SEGUNDA)).thenReturn(List.of());
 
         assertThrows(IllegalStateException.class, () -> service.gerar(SEGUNDA));
 
         verify(repository, never()).save(any());
-        verifyNoInteractions(repository);
+        verify(repository).findAllByDataBeforeOrderByDataAsc(SEGUNDA);
+        verify(repository, never()).findByDataForUpdate(any());
+        verifyNoMoreInteractions(repository);
+        verify(refeicoes, never()).findAll();
     }
 
     @Test
@@ -456,6 +462,13 @@ class SemanaServiceTest {
 
     private static List<com.batutinhas.restaurante_pop.model.Refeicao> refeicoesDistintas() {
         return List.of(refeicao("Frango"), refeicao("Carne"), refeicao("Peixe"), refeicao("Lentilha"), refeicao("Ovo"));
+    }
+
+    private static Semana semanaHistorica(LocalDate data, List<com.batutinhas.restaurante_pop.model.Refeicao> cardapio) {
+        Semana semana = new Semana();
+        semana.setData(data);
+        semana.setCardapio(cardapio);
+        return semana;
     }
 
     private static com.batutinhas.restaurante_pop.model.Refeicao refeicao(String proteina) {

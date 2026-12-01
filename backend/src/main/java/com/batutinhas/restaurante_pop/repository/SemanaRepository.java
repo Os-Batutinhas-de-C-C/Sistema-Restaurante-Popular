@@ -13,6 +13,8 @@ import java.time.LocalDate;
 public interface SemanaRepository extends JpaRepository<Semana, Long> {
     Optional<Semana> findByData(LocalDate data);
 
+    List<Semana> findAllByDataBeforeOrderByDataAsc(LocalDate data);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select semana from Semana semana where semana.data = :data")
     Optional<Semana> findByDataForUpdate(@Param("data") LocalDate data);
