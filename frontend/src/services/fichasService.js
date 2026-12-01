@@ -64,3 +64,15 @@ export async function adicionarFichaHoje({ signal } = {}) {
     const { data } = await apiRequest("/fichas/hoje/incrementos", { method: "POST", signal });
     return validarFichasDia(data);
 }
+
+export async function atualizarTotalFichasHoje({ entregues, capacidade = 300, signal } = {}) {
+    if (!Number.isSafeInteger(entregues) || entregues < 0 || entregues > capacidade) {
+        throw new ApiError(`Informe um total inteiro entre 0 e ${capacidade} fichas.`, { code: "FICHAS_INVALID_QUANTITY" });
+    }
+    const { data } = await apiRequest("/fichas/hoje", {
+        method: "PUT",
+        body: { entregues },
+        signal,
+    });
+    return validarFichasDia(data);
+}

@@ -46,6 +46,26 @@ public class FichasService {
                 .orElseThrow(() -> new IllegalStateException("Não foi possível localizar a semana de atendimento."));
     }
 
+    public FichasDiaResponseDTO atualizarHoje(int entregues) {
+        if (entregues < 0 || entregues > CAPACIDADE_DIARIA) {
+            throw new IllegalArgumentException("A quantidade precisa estar dentro do limite diário.");
+        }
+        LocalDate hoje = LocalDate.ofInstant(clock.instant(), ZONA_NEGOCIO);
+        if (!diaUtil(hoje)) {
+            throw new FichasException("FICHAS_CLOSED_DAY", "A entrega de fichas ocorre de segunda a sexta-feira.");
+        }
+        var existente = transacoes.atualizar(hoje, entregues);
+        if (existente.isPresent()) return existente.get();
+
+        try {
+            transacoes.criarSemanaVazia(FichasTransacaoService.segundaFeira(hoje));
+        } catch (DataIntegrityViolationException exception) {
+            return transacoes.atualizar(hoje, entregues).orElseThrow(() -> exception);
+        }
+        return transacoes.atualizar(hoje, entregues)
+                .orElseThrow(() -> new IllegalStateException("Não foi possível localizar a semana de atendimento."));
+    }
+
     private static boolean diaUtil(LocalDate data) {
         return data.getDayOfWeek().getValue() <= Semana.QUANTIDADE_DIAS_UTEIS;
     }
