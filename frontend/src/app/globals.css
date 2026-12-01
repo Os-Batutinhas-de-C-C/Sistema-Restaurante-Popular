@@ -50,3 +50,138 @@ a {
   color: inherit;
   text-decoration: none;
 }
+html[data-high-contrast="true"] {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+html[data-high-contrast="true"] body {
+  color: #ffffff !important;
+  background-color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+html[data-high-contrast="true"] body * {
+  color: #ffffff !important;
+  background-color: #000000 !important;
+  background-image: none !important;
+  border-color: #ffffff !important;
+}
+
+/* Use a light writing surface so typed and autofilled values stay legible. */
+html[data-high-contrast="true"] body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+html[data-high-contrast="true"] body textarea,
+html[data-high-contrast="true"] body select,
+html[data-high-contrast="true"] body option,
+html[data-high-contrast="true"] body .MuiInputBase-root,
+html[data-high-contrast="true"] body .MuiInputBase-input,
+html[data-high-contrast="true"] body .MuiSelect-select {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  caret-color: #000000 !important;
+  background-color: #ffffff !important;
+}
+
+html[data-high-contrast="true"] body .MuiInputLabel-root {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
+
+html[data-high-contrast="true"] body .MuiOutlinedInput-notchedOutline {
+  border-color: #000000 !important;
+  background-color: transparent !important;
+}
+
+html[data-high-contrast="true"] body .MuiOutlinedInput-notchedOutline legend,
+html[data-high-contrast="true"] body .MuiInputAdornment-root {
+  background-color: transparent !important;
+}
+
+html[data-high-contrast="true"] body button,
+html[data-high-contrast="true"] body [role="button"],
+html[data-high-contrast="true"] body .MuiButton-root {
+  color: #000000 !important;
+  background-color: #ffff00 !important;
+  border-color: #ffff00 !important;
+  opacity: 1 !important;
+}
+
+html[data-high-contrast="true"] body button *,
+html[data-high-contrast="true"] body [role="button"] *,
+html[data-high-contrast="true"] body .MuiButton-root * {
+  color: #000000 !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+html[data-high-contrast="true"] body button:hover,
+html[data-high-contrast="true"] body [role="button"]:hover,
+html[data-high-contrast="true"] body .MuiButton-root:hover {
+  color: #000000 !important;
+  background-color: #ffe600 !important;
+  border-color: #ffe600 !important;
+}
+
+html[data-high-contrast="true"] body input::placeholder,
+html[data-high-contrast="true"] body textarea::placeholder,
+html[data-high-contrast="true"] body .MuiInputBase-input::placeholder {
+  color: #4a4a4a !important;
+  -webkit-text-fill-color: #4a4a4a !important;
+  opacity: 1 !important;
+}
+
+html[data-high-contrast="true"] body input:-webkit-autofill,
+html[data-high-contrast="true"] body .MuiInputBase-input:-webkit-autofill {
+  -webkit-text-fill-color: #000000 !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  caret-color: #000000 !important;
+}
+
+html[data-high-contrast="true"] body input:disabled,
+html[data-high-contrast="true"] body textarea:disabled,
+html[data-high-contrast="true"] body select:disabled,
+html[data-high-contrast="true"] body button:disabled,
+html[data-high-contrast="true"] body [role="button"]:disabled,
+html[data-high-contrast="true"] body [role="button"][aria-disabled="true"],
+html[data-high-contrast="true"] body .Mui-disabled {
+  color: #d6d6d6 !important;
+  -webkit-text-fill-color: #d6d6d6 !important;
+  opacity: 1 !important;
+}
+
+html[data-high-contrast="true"] body button:disabled,
+html[data-high-contrast="true"] body [role="button"]:disabled,
+html[data-high-contrast="true"] body [role="button"][aria-disabled="true"],
+html[data-high-contrast="true"] body .Mui-disabled {
+  border-color: #d6d6d6 !important;
+  background-color: #000000 !important;
+}
+
+html[data-high-contrast="true"] body button:disabled *,
+html[data-high-contrast="true"] body [role="button"][aria-disabled="true"] *,
+html[data-high-contrast="true"] body .Mui-disabled * {
+  color: #d6d6d6 !important;
+}
+
+html[data-high-contrast="true"] ::selection {
+  color: #000000;
+  background-color: #ffff00;
+}
+
+html[data-high-contrast="true"] body a {
+  color: #ffff00 !important;
+  text-decoration: underline;
+}
+
+html[data-high-contrast="true"] button:focus-visible,
+html[data-high-contrast="true"] a:focus-visible,
+html[data-high-contrast="true"] input:focus-visible,
+html[data-high-contrast="true"] select:focus-visible,
+html[data-high-contrast="true"] textarea:focus-visible,
+html[data-high-contrast="true"] [role="button"]:focus-visible,
+html[data-high-contrast="true"] .Mui-focusVisible {
+  outline: 3px solid #ffff00 !important;
+  outline-offset: 2px;
+}
