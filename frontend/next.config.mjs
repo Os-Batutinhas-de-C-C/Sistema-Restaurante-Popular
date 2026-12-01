@@ -1,4 +1,8 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
 /** @type {import('next').NextConfig} */
+const frontendRoot = path.dirname(fileURLToPath(import.meta.url));
 const configuredBackendOrigin = process.env.BACKEND_API_BASE_URL;
 const backendOrigin = configuredBackendOrigin || (
     process.env.NODE_ENV === "development" ? "http://localhost:8080" : ""
@@ -17,6 +21,10 @@ if (configuredBackendOrigin && configuredBackendOrigin !== parsedBackendOrigin.o
 }
 
 const nextConfig = {
+    outputFileTracingRoot: frontendRoot,
+    turbopack: {
+        root: frontendRoot,
+    },
     async rewrites() {
         return [
             {
