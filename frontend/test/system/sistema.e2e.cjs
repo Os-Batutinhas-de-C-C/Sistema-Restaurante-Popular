@@ -1,96 +1,116 @@
+const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
-const path = require("node:path");
-const { Builder, By, until } = require("selenium-webdriver");
+const { join } = require("node:path");
+const { Builder } = require("selenium-webdriver");
+const chrome = require("selenium-webdriver/chrome");
+const { startFixture } = require("./api-fixture.cjs");
+const { createBrowser, root, startFrontend } = require("./browser.cjs");
+const scenarios = [...require("./restaurant-scenarios.cjs"), ...require("./workshop-scenarios.cjs")];
 
-const baseUrl = process.env.FRONTEND_BASE_URL || "http://localhost:3000";
-const outputDir = path.resolve(__dirname, "../../test-reports/selenium");
+const output = join(root, "test-reports", "selenium");
+const routePattern = (route) => new RegExp("^" + route.split("/").map((part) =>
+    part.startsWith("[") ? "[^/]+" : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+).join("/") + "$");
 
-async function waitForText(driver, text) {
-  await driver.wait(
-    until.elementLocated(By.xpath(`//*[contains(normalize-space(), "${text}")]`)),
-    10000,
-    `Texto não encontrado: ${text}`,
-  );
-}
-
-async function visitRoute(driver, route) {
-  await driver.get(`${baseUrl}${route}`);
-  await driver.wait(until.urlContains(route), 10000, `Rota não carregou: ${route}`);
-}
-
-async function login(driver, email) {
-  await driver.manage().deleteAllCookies();
-  await driver.get(`${baseUrl}/login`);
-  await driver.executeScript("window.localStorage.clear(); window.sessionStorage.clear();");
-  const emailField = await driver.wait(until.elementLocated(By.css('input[type="email"]')), 10000);
-  const passwordField = await driver.findElement(By.css('input[type="password"]'));
-  await emailField.sendKeys(email);
-  await passwordField.sendKeys(process.env.TEST_PASSWORD || "123456");
-  await passwordField.sendKeys("\n");
-  await driver.sleep(1500);
-}
-
-async function screenshot(driver, name) {
-  await fs.writeFile(path.join(outputDir, `${name}.png`), await driver.takeScreenshot(), "base64");
+async function listRoutes(dir = join(root, "src", "app"), segments = []) {
+    const routes = [];
+    for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+        if (entry.isDirectory() && !entry.name.startsWith("_") && !entry.name.startsWith("@")) {
+            const children = entry.name.startsWith("(") ? segments : [...segments, entry.name];
+            routes.push(...await listRoutes(join(dir, entry.name), children));
+        }
+        if (entry.isFile() && /^page\.(js|jsx|ts|tsx)$/.test(entry.name)) routes.push("/" + segments.join("/"));
+    }
+    return [...new Set(routes)].sort();
 }
 
 async function run() {
-  await fs.mkdir(outputDir, { recursive: true });
-  let driver = await new Builder().forBrowser("chrome").build();
-  const results = [];
-
-  async function scenario(name, callback) {
+    const selection = process.env.SELENIUM_FILTER;
+    const routes = await listRoutes();
+    const mappings = new Set(scenarios.flatMap(({ routes }) => routes));
+    assert.deepEqual([...mappings].sort(), routes, "A lista de páginas mudou. Atualize os cenários do Selenium.");
+    await fs.mkdir(output, { recursive: true });
+    const evidence = await fs.mkdtemp(join(output, "execucao-"));
+    const downloads = join(evidence, "downloads");
+    await fs.mkdir(downloads);
+    const results = [];
+    const fixture = await startFixture();
+    let frontend;
+    let driver;
+    let setupError;
     try {
-      await callback();
-      results.push({ name, status: "passed" });
-    } catch (error) {
-      results.push({ name, status: "failed", error: error.message });
-      await screenshot(driver, `failure-${name}`);
+        console.log("Iniciando Next.js com API de teste…");
+        frontend = await startFrontend(fixture.origin);
+        console.log("Iniciando Chrome em " + frontend.origin + "…");
+        const options = new chrome.Options()
+            .addArguments("--headless", "--window-size=1440,1000", "--lang=pt-BR", "--disable-background-networking")
+            .setPageLoadStrategy("eager")
+            .setUserPreferences({ "download.default_directory": downloads, "download.prompt_for_download": false });
+        const builder = new Builder().forBrowser("chrome").setChromeOptions(options);
+        if (process.env.CHROMEDRIVER_PATH) builder.setChromeService(new chrome.ServiceBuilder(process.env.CHROMEDRIVER_PATH));
+        driver = await builder.build();
+        await driver.manage().setTimeouts({ pageLoad: 60_000, script: 15_000 });
+        await driver.sendDevToolsCommand("Emulation.setTimezoneOverride", { timezoneId: "America/Fortaleza" });
+        for (const scenario of scenarios.filter(({ name }) => !selection || name.includes(selection))) {
+            console.log("EXEC " + scenario.name);
+            await driver.get("about:blank");
+            fixture.reset();
+            const browser = createBrowser(driver, frontend.origin, fixture, downloads);
+            let failure;
+            try {
+                await driver.get(frontend.origin + "/login");
+                await driver.executeScript("localStorage.clear(); sessionStorage.clear()");
+                await driver.manage().deleteAllCookies();
+                await scenario.run(browser);
+                for (const route of scenario.routes) {
+                    assert.ok([...browser.routes].some((visited) => routePattern(route).test(visited)), "Rota não verificada: " + route);
+                }
+                assert.deepEqual(fixture.errors, [], "Falhas na API de teste");
+            } catch (cause) {
+                const current = await driver.getCurrentUrl().catch(() => "indisponível");
+                failure = cause.message + "\n  Página atual: " + current;
+            }
+            const status = failure ? "failed" : "passed";
+            const screenshot = join(evidence, scenario.name + ".png");
+            let screenshotError;
+            try {
+                await fs.writeFile(screenshot, await driver.takeScreenshot(), "base64");
+            } catch (cause) {
+                screenshotError = cause.message;
+            }
+            results.push({ name: scenario.name, status, routes: scenario.routes, error: failure, screenshot, screenshotError });
+            console.log(status.toUpperCase() + " " + scenario.name + (failure ? "\n  " + failure : ""));
+            await driver.manage().window().setRect({ width: 1440, height: 1000 });
+        }
+        assert.ok(results.length, "Nenhum cenário corresponde ao filtro.");
+    } catch (cause) {
+        setupError = cause.message;
+        throw cause;
+    } finally {
+        try {
+            if (driver) await driver.quit();
+        } finally {
+            try {
+                if (frontend) await frontend.close();
+            } finally {
+                await fixture.close();
+                if (frontend) await fs.writeFile(join(evidence, "next.log"), frontend.logs());
+                const verified = new Set(results.filter(({ status }) => status === "passed").flatMap(({ routes }) => routes));
+                const report = selection ? "report-filtered.json" : "report.json";
+                await fs.writeFile(join(output, report), JSON.stringify({
+                    generatedAt: new Date().toISOString(), routeCount: routes.length,
+                    verifiedRouteCount: verified.size, unverifiedRoutes: routes.filter((route) => !verified.has(route)),
+                    evidence, selection, setupError, results,
+                }, null, 2) + "\n");
+                console.log("Rotas verificadas: " + verified.size + "/" + routes.length);
+            }
+        }
     }
-  }
-
-  try {
-    await scenario("public-page-and-menu", async () => {
-      await driver.get(`${baseUrl}/mainPage`);
-      await waitForText(driver, "FICHAS PRESENCIAIS");
-      await screenshot(driver, "public-page");
-    });
-
-    await scenario("nutritionist-dashboard-and-menu", async () => {
-      await login(driver, "nutri@local.test");
-      await visitRoute(driver, "/painel-nutricionista");
-      await visitRoute(driver, "/painel-nutricionista-cardapio");
-      await screenshot(driver, "nutritionist-cardapios");
-    });
-
-    for (const [name, route] of [
-      ["menu-cardapio-gerenciamento", "/painel-nutricionista-cardapio/gerenciar/2026-11-09"],
-      ["menu-estoque", "/painel-nutricionista-estoque"],
-      ["menu-mensagens", "/painel-nutricionista-mensagens"],
-      ["menu-noticias", "/painel-nutricionista-noticias"],
-      ["menu-perfil", "/meuPerfil"],
-    ]) {
-      await scenario(name, async () => {
-        await visitRoute(driver, route);
-        await screenshot(driver, name);
-      });
-    }
-
-  } finally {
-    await fs.writeFile(
-      path.join(outputDir, "report.json"),
-      `${JSON.stringify({ baseUrl, generatedAt: new Date().toISOString(), results }, null, 2)}\n`,
-    );
-    await driver.quit();
-  }
-
-  const failed = results.filter((result) => result.status === "failed");
-  if (failed.length > 0) {
-    throw new Error(`${failed.length} cenário(s) sistêmico(s) falharam.`);
-  }
+    const failed = results.filter(({ status }) => status === "failed").map(({ name }) => name);
+    assert.deepEqual(failed, [], "Cenários com falha");
 }
 
 run().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
+    console.error(error.message);
+    process.exitCode = 1;
 });

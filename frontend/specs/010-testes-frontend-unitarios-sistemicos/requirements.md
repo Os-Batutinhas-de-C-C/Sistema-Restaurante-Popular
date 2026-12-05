@@ -37,23 +37,11 @@ A execução deve registrar suites, casos aprovados, falhas e cobertura gerada p
 
 ## Escopo da etapa 2 — Selenium
 
-Após a aprovação dos testes Jest, devem ser criados testes sistêmicos automatizados com Selenium para fluxos representativos de pelo menos 50% dos requisitos funcionais do frontend. Essa etapa inclui scripts, pré-condições de execução, relatório e evidências visuais.
+O Selenium deve manter um cenário para cada página do App Router, incluindo redirecionamentos e rotas dinâmicas. Os cenários devem exercitar ações da interface e verificar os resultados visíveis, inclusive nas operações que alteram dados.
 
 ## Execução sistêmica
 
-O script `frontend/test/system/sistema.e2e.cjs` usa Selenium WebDriver e cobre 8 fluxos
-de 13 rotas funcionais do frontend (61,5%), além das páginas públicas:
-
-- acesso à página pública e às seções de fichas/cardápio;
-- login da Nutricionista, indicador de fichas e pendências de cardápio;
-- gerenciamento de cardápio, estoque, mensagens, notícias e perfil autenticados.
-
-Pré-condições:
-
-1. PostgreSQL disponível com o banco `restaurante_popular` e perfil `local`;
-2. backend em `http://localhost:8080`;
-3. frontend em `http://localhost:3000` com `BACKEND_API_BASE_URL=http://localhost:8080`;
-4. Google Chrome e ChromeDriver disponíveis no `PATH`.
+O inventário de páginas e os fluxos verificados estão na [matriz de cobertura](../../test/system/coverage.md). O executor inicia o frontend e uma API HTTP local com dados fictícios recriados por cenário. Requer dependências do frontend, Google Chrome e um ChromeDriver compatível.
 
 Executar com `npm run test:system`. O relatório e screenshots são gerados em
 `frontend/test-reports/selenium/` e permanecem ignorados pelo Git.
@@ -64,4 +52,3 @@ Executar com `npm run test:system`. O relatório e screenshots são gerados em
 - Não usar chamadas reais ao PostgreSQL nos testes unitários.
 - Isolar chamadas HTTP com mocks quando o componente exigir serviços externos.
 - Preservar os contratos e o comportamento de produção.
-- Não considerar a etapa Selenium concluída nesta etapa.

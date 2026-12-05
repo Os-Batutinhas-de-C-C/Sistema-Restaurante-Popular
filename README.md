@@ -61,7 +61,7 @@ Set-Location .\Sistema-Restaurante-Popular
 
 O banco local deste ambiente já foi inicializado e recebeu as migrações de integração e de perfil. As tabelas JPA atuais foram criadas sem importar as tabelas legadas; desde então, contas de desenvolvimento autorizadas foram registradas no banco local. Use `validate` nas próximas inicializações. Os scripts em `backend/database/migrations/` estão atualmente ignorados pelo Git, portanto não são incluídos em um clone novo. Para preparar outro banco, consulte [backend.md](./backend.md) e obtenha os scripts de migração mantidos pela equipe; os scripts antigos em `database/` não correspondem ao modelo JPA atual.
 
-Os arquivos locais `backend/src/main/resources/application.properties` e `frontend/.env.local` são ignorados pelo Git e não aparecem em um clone novo. Neste computador eles já existem. Em outra instalação, configure as variáveis de conexão do PostgreSQL e `JWT_SECRET_BASE64` no terminal do backend, configure `BACKEND_API_BASE_URL` no terminal do frontend e prepare o schema conforme [backend.md](./backend.md). `ddl-auto=validate` exige que as tabelas JPA já existam; o comando de inicialização não cria nem migra o schema.
+Em um clone novo, copie [frontend/.env.local.example](./frontend/.env.local.example) para `frontend/.env.local` e [application.properties.example](./backend/src/main/resources/application.properties.example) para `backend/src/main/resources/application.properties`. As cópias locais são ignoradas pelo Git. Configure as variáveis de conexão do PostgreSQL e `JWT_SECRET_BASE64` no terminal do backend. No frontend, ajuste `BACKEND_API_BASE_URL` se a API estiver em outra origem. Prepare o schema conforme [backend.md](./backend.md), pois `ddl-auto=validate` exige que as tabelas JPA já existam.
 
 O código de Meu Perfil também exige a migração `V20261103__perfil_usuario.sql`, aplicada antes de iniciar com `validate`: ela adiciona a versão de tokens e o e-mail de login único. Neste banco local, essa migração já foi aplicada e os dados existentes foram preservados. Depois de atualizar o código, reinicie o backend e faça novo login; tokens emitidos sem a nova versão deixam de ser aceitos. Consulte [backend.md](./backend.md) para preparar outro banco.
 
@@ -155,16 +155,17 @@ Para encerrar o sistema, pressione **Ctrl+C em cada terminal**. No Windows, use 
 ## 🧪 Como executar os testes
 
 Os testes do frontend ficam em `frontend/test/` e usam Jest para testes unitários,
-de serviços e de componentes. Os testes sistêmicos usam Selenium WebDriver e
-validam os principais fluxos da aplicação.
+de serviços e de componentes. A suíte Selenium percorre as rotas do frontend e
+verifica os fluxos descritos na [matriz de cobertura](./frontend/test/system/coverage.md).
+As correções pendentes e os critérios de aceite estão em [SELENIUM.md](./SELENIUM.md).
 
 ### Pré-requisitos dos testes
 
-- Backend disponível em `http://localhost:8080`.
-- Frontend disponível em `http://localhost:3000`.
 - Dependências instaladas com `npm.cmd ci` (Windows) ou `npm ci` (Linux/macOS).
-- Google Chrome e ChromeDriver disponíveis no `PATH` para os testes Selenium.
-- O teste sistêmico usa a conta `nutri@local.test`; prepare-a pelo perfil local do backend e defina `TEST_PASSWORD` com a senha correspondente. O projeto não fornece contas padrão.
+- Google Chrome instalado. O Selenium Manager localiza ou baixa o ChromeDriver. Para usar um driver já instalado, defina `CHROMEDRIVER_PATH` com o caminho do executável.
+- Antes de executar `test:system`, encerre outro `next dev` do mesmo checkout para liberar o diretório de desenvolvimento do Next.
+
+O Selenium inicia uma instância do frontend em porta livre e uma API local de teste. Cada cenário recebe dados fictícios novos. Os testes de integração com o Spring e o PostgreSQL devem ser executados no backend.
 
 Execute os comandos a partir da pasta `frontend`:
 
@@ -194,3 +195,4 @@ Os relatórios são gerados em uma pasta visível e dedicada dentro do frontend:
 
 Os arquivos são gerados localmente e ignorados pelo Git. Execute `test:report`
 e `test:system` para regenerá-los após cada alteração.
+O relatório Selenium inclui a contagem de páginas verificadas e aponta as rotas dos cenários que falharam. Use `SELENIUM_FILTER` para executar apenas os cenários cujo nome contém um trecho específico.

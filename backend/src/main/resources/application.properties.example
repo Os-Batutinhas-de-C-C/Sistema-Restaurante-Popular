@@ -1,0 +1,26 @@
+# Copie para application.properties e ajuste as variáveis no terminal do backend.
+spring.application.name=restaurante_pop
+
+# PostgreSQL local
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/restaurante_popular}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# Valida um schema existente. Consulte backend.md para preparar o banco.
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# Defina JWT_SECRET_BASE64 com pelo menos 32 bytes aleatórios codificados em Base64.
+app.security.jwt.secret-base64=${JWT_SECRET_BASE64}
+app.security.jwt.issuer=restaurante-popular
+
+# Contas opcionais de desenvolvimento. Ative SPRING_PROFILES_ACTIVE=local
+# e defina e-mail e senha em pares para os perfis desejados.
+app.bootstrap.nutricionista.email=${BOOTSTRAP_NUTRICIONISTA_EMAIL:}
+app.bootstrap.nutricionista.password=${BOOTSTRAP_NUTRICIONISTA_PASSWORD:}
+app.bootstrap.caixa.email=${BOOTSTRAP_CAIXA_EMAIL:}
+app.bootstrap.caixa.password=${BOOTSTRAP_CAIXA_PASSWORD:}
+app.bootstrap.gestor.email=${BOOTSTRAP_GESTOR_EMAIL:}
+app.bootstrap.gestor.password=${BOOTSTRAP_GESTOR_PASSWORD:}

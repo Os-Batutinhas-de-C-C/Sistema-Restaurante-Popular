@@ -11,11 +11,14 @@
 	<groupId>com.batutinhas</groupId>
 	<artifactId>restaurante_pop</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
+	<name>RP Quixadá</name>
 	<description/>
 	<url/>
 	<licenses>
-		<license/>
+		<license>
+			<name>Proprietary - All Rights Reserved</name>
+			<url>file://${project.basedir}/../LICENSE</url>
+		</license>
 	</licenses>
 	<developers>
 		<developer/>

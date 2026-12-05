@@ -35,7 +35,7 @@ test("keeps the toolbar toggle in the corner and opens with an accessible label"
 
     expect(showButton).toHaveAttribute("aria-expanded", "false");
     expect(container.querySelector('[role="toolbar"]')).not.toBeVisible();
-    expect(container.querySelector("[data-accessibility-tools]")).toHaveStyle({ position: "fixed", left: "58px" });
+    expect(container.querySelector("[data-accessibility-tools]")).toHaveStyle({ position: "fixed", left: "12px" });
     expect(screen.queryByRole("button", { name: "Ler conteúdo em voz alta" })).not.toBeInTheDocument();
     expect(screen.queryByText("Ouvir conteúdo")).not.toBeInTheDocument();
 
