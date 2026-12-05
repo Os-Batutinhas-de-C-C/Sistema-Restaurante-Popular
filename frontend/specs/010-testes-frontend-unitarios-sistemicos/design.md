@@ -18,4 +18,4 @@ Os serviços são testados com entradas determinísticas e sem rede. Os componen
 
 ## Etapa Selenium
 
-A etapa 2 deverá usar um navegador real ou headless, backend/frontend de teste isolados e dados controlados. Os scripts devem cobrir fluxos completos, como login, navegação por papel, fichas, cardápio pendente e edição. A seleção final dos 50% será registrada antes da implementação dos scripts.
+O navegador real roda em modo headless. O executor descobre as páginas do App Router e exige um cenário correspondente para cada rota. O frontend usa o próprio proxy HTTP, com uma API local de dados fictícios no lugar do Spring. As alterações são guardadas em memória durante o cenário e descartadas antes do próximo. As verificações consultam elementos renderizados, as requisições relevantes e os arquivos baixados.
