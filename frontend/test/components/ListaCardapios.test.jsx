@@ -30,7 +30,9 @@ describe("ListaCardapios", () => {
             />,
         );
 
-        expect(screen.getAllByText("Pendente")).toHaveLength(5);
+        const dias = screen.getAllByRole("listitem");
+        expect(dias).toHaveLength(5);
+        for (const dia of dias) expect(dia).toHaveTextContent("Pendente");
         expect(screen.getByRole("button", { name: /gerar cardápio da semana selecionada/i })).toBeInTheDocument();
     });
 

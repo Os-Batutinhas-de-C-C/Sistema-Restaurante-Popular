@@ -21,4 +21,10 @@
 - [x] O Jest executa sem falhas.
 - [x] Os testes das correções de fichas e cardápios estão automatizados.
 - [x] Lint e build do frontend passam.
-- [x] A etapa Selenium cobre 61,5% das rotas funcionais e possui relatório JSON e screenshots.
+- [x] A suíte original gerava relatório JSON e capturas de tela.
+
+## Atualização da suíte Selenium
+
+- [x] **T11 — Inventariar as rotas atuais:** associar cada página do App Router a um cenário.
+- [x] **T12 — Exercitar os fluxos de interface:** documentar os comportamentos na matriz de cobertura.
+- [x] **T13 — Validar a execução:** 15 cenários aprovados no Chrome e 19 de 19 rotas verificadas.

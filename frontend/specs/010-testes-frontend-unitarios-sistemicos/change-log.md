@@ -1,5 +1,12 @@
 # Change log — Testes unitários e sistêmicos do frontend
 
+## 04/12/2026 — Revisão das suítes do frontend
+
+- Atualizado o inventário do Selenium para as 19 rotas do App Router. A matriz descreve os fluxos por rota e o relatório aponta as rotas verificadas na execução.
+- Os testes Selenium usam Chrome em modo headless e uma API de teste com dados fictícios, recriados para cada cenário.
+- A execução no Chrome aprovou 15 cenários e verificou 19 de 19 rotas. Os arquivos CSV de relatórios e PDF de frequência foram baixados durante os testes.
+- Corrigidas as asserções do lista de cardápios pendentes e da posição inicial da barra de acessibilidade. O Jest passou em 17 suítes e 50 testes.
+
 ## 01/12/2026 — Critérios atuais dos indicadores
 
 - Atualizado o critério de teste do resumo da Nutricionista para exigir entregues/capacidade e barra, sem texto percentual.
